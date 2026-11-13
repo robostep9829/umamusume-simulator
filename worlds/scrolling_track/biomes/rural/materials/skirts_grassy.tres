@@ -9,3 +9,4 @@ albedo_color = Color(0.87, 0.87, 0.87, 1)
 albedo_texture = ExtResource("1_jnvd3")
 normal_texture = ExtResource("2_6gjii")
 uv1_scale = Vector3(8, 8, 8)
+disable_receive_shadows = true

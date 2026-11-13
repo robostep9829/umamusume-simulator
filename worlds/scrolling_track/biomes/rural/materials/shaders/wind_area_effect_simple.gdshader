@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, world_vertex_coords, shadows_disabled, diffuse_lambert_wrap;
+render_mode cull_disabled, world_vertex_coords, shadows_disabled, diffuse_lambert_wrap, vertex_lighting;
 
 uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec4 albedo : source_color = vec4(1.0);
