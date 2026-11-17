@@ -1,17 +1,16 @@
 [gd_resource type="Environment" format=3 uid="uid://cwd3w67jcb3xr"]
 
-[ext_resource type="CompressedTexture3D" uid="uid://e573kqiepk0a" path="res://environment/tonemap/pbrNeutral.exr" id="1_jjnnh"]
+[ext_resource type="CompressedTexture3D" uid="uid://2bdtsgbosal8" path="res://environment/tonemap/khronos_neutral_64.png" id="1_k4ra3"]
 [ext_resource type="Sky" uid="uid://coqbbfksjyjus" path="res://environment/sky_default.tres" id="2_k4ra3"]
 
 [resource]
 background_mode = 2
 background_color = Color(0.39, 0.39, 0.39, 1)
+background_energy_multiplier = 2.0
 sky = ExtResource("2_k4ra3")
-tonemap_exposure = 0.57
+tonemap_exposure = 0.25
 fog_enabled = true
-fog_density = 0.02
-fog_sky_affect = 0.54
+fog_light_color = Color(0.4712, 0.60016006, 0.62, 1)
+fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_contrast = 0.45
-adjustment_saturation = 0.8
-adjustment_color_correction = ExtResource("1_jjnnh")
+adjustment_color_correction = ExtResource("1_k4ra3")

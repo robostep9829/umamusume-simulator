@@ -43,10 +43,12 @@ surface_material_override/0 = SubResource("ShaderMaterial_s0hut")
 
 [node name="Trunk" type="MeshInstance3D" parent="." unique_id=2018142906]
 material_override = ExtResource("5_bark")
+cast_shadow = 0
 visibility_range_end = 80.0
 mesh = ExtResource("4_trunk")
 
 [node name="Leaves" type="MultiMeshInstance3D" parent="." unique_id=1260525148]
+cast_shadow = 0
 visibility_range_end = 80.0
 multimesh = SubResource("MultiMesh_leaves")
 script = ExtResource("1_leaves")

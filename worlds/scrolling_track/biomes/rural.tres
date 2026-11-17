@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RuralBiome" format=3 uid="uid://cghc0g1hg0niu"]
 
-[ext_resource type="CompressedTexture3D" uid="uid://e573kqiepk0a" path="res://environment/tonemap/pbrNeutral.exr" id="1_pm2i0"]
+[ext_resource type="CompressedTexture3D" uid="uid://2bdtsgbosal8" path="res://environment/tonemap/khronos_neutral_64.png" id="1_bjv66"]
 [ext_resource type="Script" uid="uid://cqxnxc6weq8hv" path="res://scripts/biomes/providers/rural_biome.gd" id="1_rural"]
 [ext_resource type="Sky" uid="uid://coqbbfksjyjus" path="res://environment/sky_default.tres" id="2_eg7oc"]
 [ext_resource type="Script" uid="uid://dl0u5uw0i1tal" path="res://scripts/biomes/biome_layer.gd" id="3_layer"]
@@ -14,17 +14,15 @@
 [sub_resource type="Environment" id="Environment_5kng7"]
 background_mode = 2
 background_color = Color(0.39, 0.39, 0.39, 1)
+background_energy_multiplier = 2.0
 sky = ExtResource("2_eg7oc")
-tonemap_exposure = 0.57
+tonemap_exposure = 0.25
 fog_enabled = true
-fog_light_color = Color(0.62, 0.71, 0.8, 1)
+fog_light_color = Color(0.47058824, 0.6, 0.61960787, 1)
 fog_density = 0.0027
-fog_aerial_perspective = 0.2
-fog_sky_affect = 0.7
+fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_contrast = 0.45
-adjustment_saturation = 0.8
-adjustment_color_correction = ExtResource("1_pm2i0")
+adjustment_color_correction = ExtResource("1_bjv66")
 
 [resource]
 script = ExtResource("1_rural")

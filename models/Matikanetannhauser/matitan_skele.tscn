@@ -2410,6 +2410,7 @@ skeleton = NodePath("..")
 
 [node name="004_mtl_chr1062_00_eye" type="MeshInstance3D" parent="." unique_id=624463362]
 layers = 9
+cast_shadow = 0
 gi_mode = 2
 mesh = ExtResource("3_s4n3r")
 skin = SubResource("Skin_v027o")
@@ -2441,6 +2442,7 @@ skeleton = NodePath("..")
 
 [node name="003_mtl_chr1062_00_face_001" type="MeshInstance3D" parent="." unique_id=533138627]
 layers = 13
+cast_shadow = 0
 gi_mode = 2
 mesh = ExtResource("2_vvpkw")
 skin = SubResource("Skin_v027o")
