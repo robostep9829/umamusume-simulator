@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cyxcw20fd5h7e"]
+
+[resource]
+resource_name = "WindowGlass"
+transparency = 1
+albedo_color = Color(0.90588236, 0.90588236, 0.90588236, 0.047058824)
+metallic = 1.0
+roughness = 0.021431174

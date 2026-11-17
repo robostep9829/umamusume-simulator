@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b743jicb6k7p3"]
+
+[resource]
+resource_name = "Material_1.001"
+metallic = 0.1
+roughness = 0.05

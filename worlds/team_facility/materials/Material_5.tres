@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://candbqefefywi"]
+
+[resource]
+resource_name = "Material_5"
+roughness = 0.8

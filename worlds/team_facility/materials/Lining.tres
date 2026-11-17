@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cox7bf8hxbndb"]
+
+[resource]
+resource_name = "Lining"
+albedo_color = Color(0.4519119, 0.50075454, 0.37688744, 1)
+roughness = 0.5

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2w35o68vbih8"]
+
+[ext_resource type="Texture2D" uid="uid://cft5g6nj07e8n" path="res://worlds/team_facility/ChangingRoom_CurtainFabric AO.png" id="1_eb4bc"]
+
+[resource]
+resource_name = "CurtainFabric"
+albedo_color = Color(0.8165275, 0.74741155, 0.42205647, 0.78625953)
+roughness = 0.9274809
+ao_enabled = true
+ao_texture = ExtResource("1_eb4bc")

@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cqvd3nvtuymff"]
+
+[resource]
+resource_name = "Floor"
+roughness = 0.3272727

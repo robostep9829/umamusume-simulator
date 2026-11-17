@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dq1tpndm5s8s7"]
+
+[resource]
+resource_name = "Material_2.003"
+transparency = 1
+albedo_color = Color(0.572226, 0.572226, 0.572226, 0.35)
+metallic = 0.3
+roughness = 0.05

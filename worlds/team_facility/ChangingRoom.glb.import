@@ -1,0 +1,1212 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bc2n62pawvq0g"
+path="res://.godot/imported/ChangingRoom.glb-8d3b00a166a76df6e99df0ad61b0a5bb.scn"
+
+[deps]
+
+source_file="res://worlds/team_facility/ChangingRoom.glb"
+dest_files=["res://.godot/imported/ChangingRoom.glb-8d3b00a166a76df6e99df0ad61b0a5bb.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=2
+meshes/lightmap_texel_size=0.00999999999999999
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Bucket": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Bucket.tres",
+"use_external/path": "uid://d1xrhasr0pncs"
+},
+"ChairFabric": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/ChairFabric.tres",
+"use_external/path": "uid://cnt36jjd6k37e"
+},
+"ChairMetal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/ChairMetal.tres",
+"use_external/path": "uid://bdeg731uh05lu"
+},
+"CurtainFabric": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/CurtainFabric.tres",
+"use_external/path": "uid://c2w35o68vbih8"
+},
+"Door": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Door.tres",
+"use_external/path": "uid://dlloa0fqubfob"
+},
+"DoorGlass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/DoorGlass.tres",
+"use_external/path": "uid://be31cmlhey4ci"
+},
+"Floor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Floor.tres",
+"use_external/path": "uid://cqvd3nvtuymff"
+},
+"Lining": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Lining.tres",
+"use_external/path": "uid://cox7bf8hxbndb"
+},
+"Material.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material.001.tres",
+"use_external/path": "uid://bivg2ctls0yyl"
+},
+"Material_0": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_0.tres",
+"use_external/path": "uid://k1pxdh32ldyx"
+},
+"Material_0.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_0.001.tres",
+"use_external/path": "uid://dack4wvbrul5k"
+},
+"Material_0.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_0.002.tres",
+"use_external/path": "uid://iyue7dxksqeb"
+},
+"Material_0.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_0.003.tres",
+"use_external/path": "uid://bmqjwopw275i7"
+},
+"Material_1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_1.tres",
+"use_external/path": "uid://ygn0hwsrq6je"
+},
+"Material_1.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_1.001.tres",
+"use_external/path": "uid://b743jicb6k7p3"
+},
+"Material_1.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_1.002.tres",
+"use_external/path": "uid://dbs5o1ctnrvb1"
+},
+"Material_1.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_1.003.tres",
+"use_external/path": "uid://cxap726g25ier"
+},
+"Material_1.004": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_1.004.tres",
+"use_external/path": "uid://dp4ec3cesl8ck"
+},
+"Material_2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_2.tres",
+"use_external/path": "uid://brl7f0a5ityx7"
+},
+"Material_2.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_2.001.tres",
+"use_external/path": "uid://cwcxxrjhhuejc"
+},
+"Material_2.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_2.002.tres",
+"use_external/path": "uid://ds15u7eab052f"
+},
+"Material_2.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_2.003.tres",
+"use_external/path": "uid://dq1tpndm5s8s7"
+},
+"Material_3": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_3.tres",
+"use_external/path": "uid://bwnp3x0vp0b22"
+},
+"Material_3.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_3.001.tres",
+"use_external/path": "uid://r4s38kgksm02"
+},
+"Material_3.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_3.002.tres",
+"use_external/path": "uid://bhm8utxdtdp0c"
+},
+"Material_3.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_3.003.tres",
+"use_external/path": "uid://b8x7px2rykoc0"
+},
+"Material_4": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_4.tres",
+"use_external/path": "uid://b74i4jtvk8b0"
+},
+"Material_4.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_4.001.tres",
+"use_external/path": "uid://bf33c2eyisb0u"
+},
+"Material_4.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_4.002.tres",
+"use_external/path": "uid://tyg1x5gs1lcj"
+},
+"Material_4.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_4.003.tres",
+"use_external/path": "uid://dmjrljqqrkstb"
+},
+"Material_5": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_5.tres",
+"use_external/path": "uid://candbqefefywi"
+},
+"Material_5.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_5.001.tres",
+"use_external/path": "uid://ddoxxtehist2p"
+},
+"Material_5.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_5.002.tres",
+"use_external/path": "uid://6i8773p0c224"
+},
+"Material_6.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_6.001.tres",
+"use_external/path": "uid://d27hsm4jp1tka"
+},
+"Material_7.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Material_7.001.tres",
+"use_external/path": "uid://booirqs3m12gm"
+},
+"Sink": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/Sink.tres",
+"use_external/path": "uid://ckn6jwyd84xig"
+},
+"WindowFrame": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/WindowFrame.tres",
+"use_external/path": "uid://6rhadjs8hd4c"
+},
+"WindowGlass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://worlds/team_facility/materials/WindowGlass.tres",
+"use_external/path": "uid://cyxcw20fd5h7e"
+}
+},
+"meshes": {
+"ChangingRoom_Cube": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cube.res",
+"save_to_file/path": "uid://boh88no1q0kdu"
+},
+"ChangingRoom_Cube_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cube_001.res",
+"save_to_file/path": "uid://b76r5ix80x2n8"
+},
+"ChangingRoom_Cube_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cube_002.res",
+"save_to_file/path": "uid://j10fpm8qppc7"
+},
+"ChangingRoom_Cube_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cube_005.res",
+"save_to_file/path": "uid://d4ht2hgvuqis0"
+},
+"ChangingRoom_Cube_007": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cube_007.res",
+"save_to_file/path": "uid://b5o74v8yo2c3j"
+},
+"ChangingRoom_Cube_010": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cube_010.res",
+"save_to_file/path": "uid://crthccxehnxt"
+},
+"ChangingRoom_Cube_014": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cube_014.res",
+"save_to_file/path": "uid://bbhsfhok1t5r6"
+},
+"ChangingRoom_CurtainFabric_007": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_CurtainFabric_007.res",
+"save_to_file/path": "uid://bes1uw18dgic6"
+},
+"ChangingRoom_CurtainFabric_008": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_CurtainFabric_008.res",
+"save_to_file/path": "uid://ddaa8op2imu34"
+},
+"ChangingRoom_Cylinder_010": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Cylinder_010.res",
+"save_to_file/path": "uid://dkwkxsm8phadh"
+},
+"ChangingRoom_DoorEdge_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_DoorEdge_001.res",
+"save_to_file/path": "uid://cehjjdbo6wiyo"
+},
+"ChangingRoom_DoorGlassEdge": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_DoorGlassEdge.res",
+"save_to_file/path": "uid://dwwwbt4k2apc3"
+},
+"ChangingRoom_Mesh_0_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_001.res",
+"save_to_file/path": "uid://b3afld2w07dq7"
+},
+"ChangingRoom_Mesh_0_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_002.res",
+"save_to_file/path": "uid://dlvagtflxjj6r"
+},
+"ChangingRoom_Mesh_0_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_003.res",
+"save_to_file/path": "uid://jr63l6dm7ggk"
+},
+"ChangingRoom_Mesh_0_0032": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_0032.res",
+"save_to_file/path": "uid://4mw01ceyttam"
+},
+"ChangingRoom_Mesh_0_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_004.res",
+"save_to_file/path": "uid://bnsbhujvnu8g6"
+},
+"ChangingRoom_Mesh_0_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_005.res",
+"save_to_file/path": "uid://dst3rfyk8btbh"
+},
+"ChangingRoom_Mesh_10": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_10.res",
+"save_to_file/path": "uid://bf60kgw312ow2"
+},
+"ChangingRoom_Mesh_10_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_10_001.res",
+"save_to_file/path": "uid://msqkucp57js2"
+},
+"ChangingRoom_Mesh_10_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_10_002.res",
+"save_to_file/path": "uid://cgrpk716n1l1f"
+},
+"ChangingRoom_Mesh_11": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_11.res",
+"save_to_file/path": "uid://cqoukc1pkc12x"
+},
+"ChangingRoom_Mesh_11_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_11_001.res",
+"save_to_file/path": "uid://ddn533ntmucj"
+},
+"ChangingRoom_Mesh_12": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_12.res",
+"save_to_file/path": "uid://cwf2nxoko4t18"
+},
+"ChangingRoom_Mesh_12_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_12_001.res",
+"save_to_file/path": "uid://bsdygtyn2mssn"
+},
+"ChangingRoom_Mesh_13": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_13.res",
+"save_to_file/path": "uid://bvm8jdw0ph1sm"
+},
+"ChangingRoom_Mesh_13_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_13_001.res",
+"save_to_file/path": "uid://cujqyqv2d66yc"
+},
+"ChangingRoom_Mesh_14": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_14.res",
+"save_to_file/path": "uid://b3twn26gjo4pp"
+},
+"ChangingRoom_Mesh_14_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_14_001.res",
+"save_to_file/path": "uid://dlf3piv3ke2ey"
+},
+"ChangingRoom_Mesh_15": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_15.res",
+"save_to_file/path": "uid://creshdhc35x1e"
+},
+"ChangingRoom_Mesh_16": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_16.res",
+"save_to_file/path": "uid://powtwyt6v8ob"
+},
+"ChangingRoom_Mesh_17": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_17.res",
+"save_to_file/path": "uid://bpeyclu35w57q"
+},
+"ChangingRoom_Mesh_18": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_18.res",
+"save_to_file/path": "uid://d3ouwuejq7x5c"
+},
+"ChangingRoom_Mesh_19": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_19.res",
+"save_to_file/path": "uid://clyk35tv1tc7t"
+},
+"ChangingRoom_Mesh_1_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_1_001.res",
+"save_to_file/path": "uid://bg6kttoqr0t0v"
+},
+"ChangingRoom_Mesh_1_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_1_002.res",
+"save_to_file/path": "uid://di7hksrjp63ts"
+},
+"ChangingRoom_Mesh_1_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_1_003.res",
+"save_to_file/path": "uid://cmepsa8pcqyuk"
+},
+"ChangingRoom_Mesh_1_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_1_004.res",
+"save_to_file/path": "uid://4mjkigo2idf1"
+},
+"ChangingRoom_Mesh_20": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_20.res",
+"save_to_file/path": "uid://035neamni2ph"
+},
+"ChangingRoom_Mesh_21": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_21.res",
+"save_to_file/path": "uid://m740jjk0xemi"
+},
+"ChangingRoom_Mesh_22": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_22.res",
+"save_to_file/path": "uid://bmkep6kj27814"
+},
+"ChangingRoom_Mesh_23": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_23.res",
+"save_to_file/path": "uid://bioqgw6w0nkm6"
+},
+"ChangingRoom_Mesh_24": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_24.res",
+"save_to_file/path": "uid://dfknoc6oveglp"
+},
+"ChangingRoom_Mesh_25": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_25.res",
+"save_to_file/path": "uid://cqtdjthp4d11f"
+},
+"ChangingRoom_Mesh_26": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_26.res",
+"save_to_file/path": "uid://bgl1otfjneuug"
+},
+"ChangingRoom_Mesh_27": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_27.res",
+"save_to_file/path": "uid://bfn1fsvoca18b"
+},
+"ChangingRoom_Mesh_28": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_28.res",
+"save_to_file/path": "uid://dn5020ccgxdiu"
+},
+"ChangingRoom_Mesh_29": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_29.res",
+"save_to_file/path": "uid://c6esx2kgjy2au"
+},
+"ChangingRoom_Mesh_2_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_2_001.res",
+"save_to_file/path": "uid://3w6vpawsyh2j"
+},
+"ChangingRoom_Mesh_2_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_2_002.res",
+"save_to_file/path": "uid://51pshwyrpibl"
+},
+"ChangingRoom_Mesh_2_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_2_003.res",
+"save_to_file/path": "uid://dpbrt6rpv7ljf"
+},
+"ChangingRoom_Mesh_2_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_2_004.res",
+"save_to_file/path": "uid://d2fl1re38sr22"
+},
+"ChangingRoom_Mesh_2_0042": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_2_0042.res",
+"save_to_file/path": "uid://olx3g30m623j"
+},
+"ChangingRoom_Mesh_30": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_30.res",
+"save_to_file/path": "uid://w2bmgrhy4764"
+},
+"ChangingRoom_Mesh_31": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_31.res",
+"save_to_file/path": "uid://dwu4ahpnmv7fq"
+},
+"ChangingRoom_Mesh_32": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_32.res",
+"save_to_file/path": "uid://3fowykhqgxp2"
+},
+"ChangingRoom_Mesh_33": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_33.res",
+"save_to_file/path": "uid://b48qgxxk4apqm"
+},
+"ChangingRoom_Mesh_34": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_34.res",
+"save_to_file/path": "uid://t2w5vnb11t5i"
+},
+"ChangingRoom_Mesh_35": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_35.res",
+"save_to_file/path": "uid://crtfvtgp8in2f"
+},
+"ChangingRoom_Mesh_36": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_36.res",
+"save_to_file/path": "uid://c3ievx18h0uvh"
+},
+"ChangingRoom_Mesh_37": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_37.res",
+"save_to_file/path": "uid://cer526f4nu44f"
+},
+"ChangingRoom_Mesh_38": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_38.res",
+"save_to_file/path": "uid://vmgk6v1dsl3l"
+},
+"ChangingRoom_Mesh_39": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_39.res",
+"save_to_file/path": "uid://b22wcjfmgpnvb"
+},
+"ChangingRoom_Mesh_3_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_3_001.res",
+"save_to_file/path": "uid://o7f2mye5r21c"
+},
+"ChangingRoom_Mesh_3_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_3_002.res",
+"save_to_file/path": "uid://cttotnv6pjmsn"
+},
+"ChangingRoom_Mesh_3_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_3_003.res",
+"save_to_file/path": "uid://lj60dt6xt6bj"
+},
+"ChangingRoom_Mesh_3_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_3_004.res",
+"save_to_file/path": "uid://b1xg2d1grxs48"
+},
+"ChangingRoom_Mesh_3_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_3_005.res",
+"save_to_file/path": "uid://csioe7o700luk"
+},
+"ChangingRoom_Mesh_40": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_40.res",
+"save_to_file/path": "uid://h4caxvp50521"
+},
+"ChangingRoom_Mesh_41": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_41.res",
+"save_to_file/path": "uid://cubf3bd1a7vak"
+},
+"ChangingRoom_Mesh_42": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_42.res",
+"save_to_file/path": "uid://v0i3mvsphe32"
+},
+"ChangingRoom_Mesh_43": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_43.res",
+"save_to_file/path": "uid://dg6q7ysbtrtll"
+},
+"ChangingRoom_Mesh_44": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_44.res",
+"save_to_file/path": "uid://b7tmrr46xnm88"
+},
+"ChangingRoom_Mesh_45": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_45.res",
+"save_to_file/path": "uid://d21rwe4mwbsxr"
+},
+"ChangingRoom_Mesh_46": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_46.res",
+"save_to_file/path": "uid://dilwvuq285gik"
+},
+"ChangingRoom_Mesh_47": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_47.res",
+"save_to_file/path": "uid://csbif8e4esn1v"
+},
+"ChangingRoom_Mesh_472": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_472.res",
+"save_to_file/path": "uid://d4k4vje6tp3cy"
+},
+"ChangingRoom_Mesh_473": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_473.res",
+"save_to_file/path": "uid://bee6dw32r50vj"
+},
+"ChangingRoom_Mesh_4_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_4_001.res",
+"save_to_file/path": "uid://cc31nkd63r53g"
+},
+"ChangingRoom_Mesh_4_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_4_002.res",
+"save_to_file/path": "uid://cm1aiwvgd56v8"
+},
+"ChangingRoom_Mesh_4_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_4_003.res",
+"save_to_file/path": "uid://btkphn4ndxb07"
+},
+"ChangingRoom_Mesh_4_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_4_004.res",
+"save_to_file/path": "uid://dfd4vbf5qbcqx"
+},
+"ChangingRoom_Mesh_4_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_4_005.res",
+"save_to_file/path": "uid://cr36m7s6mom5v"
+},
+"ChangingRoom_Mesh_5_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_001.res",
+"save_to_file/path": "uid://dgrs4iyw5c1s7"
+},
+"ChangingRoom_Mesh_5_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_002.res",
+"save_to_file/path": "uid://ca2mjr35nng7l"
+},
+"ChangingRoom_Mesh_5_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_003.res",
+"save_to_file/path": "uid://b1oqp3tkf0fhk"
+},
+"ChangingRoom_Mesh_5_0032": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_0032.res",
+"save_to_file/path": "uid://bbxmxcijmorhx"
+},
+"ChangingRoom_Mesh_5_0033": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_0033.res",
+"save_to_file/path": "uid://d2k21baixuvlk"
+},
+"ChangingRoom_Mesh_5_0034": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_0034.res",
+"save_to_file/path": "uid://dlcx4kosfnop8"
+},
+"ChangingRoom_Mesh_5_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_004.res",
+"save_to_file/path": "uid://dsfmicar214o6"
+},
+"ChangingRoom_Mesh_5_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_005.res",
+"save_to_file/path": "uid://dshyc7rrtij64"
+},
+"ChangingRoom_Mesh_6_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_6_001.res",
+"save_to_file/path": "uid://cak72boljjjh4"
+},
+"ChangingRoom_Mesh_6_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_6_002.res",
+"save_to_file/path": "uid://b80462bna7y2p"
+},
+"ChangingRoom_Mesh_7_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_7_001.res",
+"save_to_file/path": "uid://cdqnwb1mgbaxg"
+},
+"ChangingRoom_Mesh_7_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_7_002.res",
+"save_to_file/path": "uid://cyc474vhhd1tf"
+},
+"ChangingRoom_Mesh_7_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_7_003.res",
+"save_to_file/path": "uid://di8pngo8cfleg"
+},
+"ChangingRoom_Mesh_7_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_7_004.res",
+"save_to_file/path": "uid://socxl22vm04u"
+},
+"ChangingRoom_Mesh_7_006": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_7_006.res",
+"save_to_file/path": "uid://bqxob26vbbkwu"
+},
+"ChangingRoom_Mesh_8": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_8.res",
+"save_to_file/path": "uid://8hegaed3j4sr"
+},
+"ChangingRoom_Mesh_8_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_8_001.res",
+"save_to_file/path": "uid://bvgofs0h7vv3"
+},
+"ChangingRoom_Mesh_8_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_8_002.res",
+"save_to_file/path": "uid://ca2dsejwyy1el"
+},
+"ChangingRoom_Mesh_8_0022": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_8_0022.res",
+"save_to_file/path": "uid://cfq5l5dg0yqgv"
+},
+"ChangingRoom_Mesh_8_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_8_003.res",
+"save_to_file/path": "uid://dytwj43p5al7k"
+},
+"ChangingRoom_Mesh_9": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_9.res",
+"save_to_file/path": "uid://dm0r7o6nnf8i2"
+},
+"ChangingRoom_Mesh_9_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_9_001.res",
+"save_to_file/path": "uid://clf5qosqwpj2w"
+},
+"ChangingRoom_Mesh_9_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Mesh_9_002.res",
+"save_to_file/path": "uid://d2nfi8vfofmnq"
+},
+"ChangingRoom_Plane": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_Plane.res",
+"save_to_file/path": "uid://doi7tnu6ry8de"
+},
+"ChangingRoom_WindowFrame": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://worlds/team_facility/meshes/ChangingRoom_WindowFrame.res",
+"save_to_file/path": "uid://2wjri8uivslt"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

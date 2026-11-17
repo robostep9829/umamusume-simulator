@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6rhadjs8hd4c"]
+
+[resource]
+resource_name = "WindowFrame"
+albedo_color = Color(0.41138968, 0.41138968, 0.41138968, 1)
+roughness = 0.5

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cnt36jjd6k37e"]
+
+[resource]
+resource_name = "ChairFabric"
+cull_mode = 2
+albedo_color = Color(0.11764706, 0.3019608, 0.54901963, 1)
+metallic = 0.1
+roughness = 0.6

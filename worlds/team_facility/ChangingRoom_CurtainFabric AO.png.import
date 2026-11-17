@@ -1,0 +1,43 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cft5g6nj07e8n"
+path="res://.godot/imported/ChangingRoom_CurtainFabric AO.png-552daa1ae10cf18bc98b71540e1d8bbb.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "55acaf9ebaad6c93ad5c15b011184ae7"
+}
+
+[deps]
+
+source_file="res://worlds/team_facility/ChangingRoom_CurtainFabric AO.png"
+dest_files=["res://.godot/imported/ChangingRoom_CurtainFabric AO.png-552daa1ae10cf18bc98b71540e1d8bbb.ctex"]
+
+[params]
+
+compress/mode=4
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=4
+compress/rdo_quality_loss=0.01
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=1
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=1
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=8
+process/channel_remap/blue=8
+process/channel_remap/alpha=8
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=256
+detect_3d/compress_to=0
