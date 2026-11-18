@@ -3,9 +3,7 @@ extends Node3D
 
 ## Owns one SubViewport that captures the scene's depth from a sun-aligned
 ## orthographic camera. The camera looks along the sunlight direction, so its
-## image plane is the light plane used by shadow comparison. Call [method
-## capture_at] to aim and render once; the resulting ViewportTexture stays
-## available until the next capture.
+## image plane is the light plane used by shadow comparison.
 ##
 ## The quad lives on a dedicated render layer that only this camera sees, so
 ## it cannot appear in the gameplay view or pollute other captures.
@@ -26,17 +24,17 @@ const DEBUG_COLOR := Color(1.0, 0.8, 0.2, 0.85)
 const DEBUG_ORIGIN_COLOR := Color(1.0, 0.15, 0.1)
 const DEBUG_ORIGIN_RADIUS := 1.0
 const DEBUG_EDGE_COUNT := 12
-## Mirrors the gameplay camera's default mask so scenery on any layer (not
-## just layer 1) is present in the captured depth.
-const SCENE_LAYERS := 0xFFFFF
+## Extra light-space metres around the segment AABB: covers tree height above
+## the floor and shadow reach beyond the segment's seam.
+const FIT_PADDING := 4.0
 
 @export var tile_size: int = 256
-@export var half_extent: float = 64.0
 @export var near: float = 0.01
 @export var show_debug: bool = true
 @export var debug_thickness: float = 2.0
 @export var viewport_container: Node = null
-## Sun the viewport is pre-aimed at. Found automatically when left null.
+## Sun the capture camera is aimed along. Must be assigned in the inspector;
+## without it the capture is skipped and an error is reported.
 @export var sun_light: DirectionalLight3D = null
 @export var biome_director: BiomeDirector = null
 
@@ -52,18 +50,16 @@ var _far: float = 128.0
 
 
 func _ready() -> void:
-	_far = half_extent * 2.0
-
 	_viewport = SubViewport.new()
 	_viewport.name = "SunDepthViewport"
-	_viewport.size = Vector2i(2*tile_size, tile_size)
+	_viewport.size = Vector2i(4*tile_size, tile_size)
 	_viewport.use_hdr_2d = true
-	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS # TODO! Debug value. Change to ONCE later.
+	# One-shot render; re-arm with UPDATE_ONCE when the capture must refresh.
+	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_viewport)
 
 	_camera = Camera3D.new()
 	_camera.name = "SunCamera"
-	_camera.set_orthogonal(half_extent * 2.0, near, _far)
 	_camera.environment = Environment.new()
 	_camera.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	_camera.compositor = Compositor.new()
@@ -109,7 +105,6 @@ func _build_debug_wire() -> void:
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	# Debug overlay: show the frustum even through terrain.
-	# material.no_depth_test = true
 	edge_mesh.material = material
 
 	for i in DEBUG_EDGE_COUNT:
@@ -210,55 +205,97 @@ func _update_debug_wire() -> void:
 		view_camera.cull_mask |= DEBUG_MASK
 
 
-## Pre-aims the viewport camera along the scene's directional light, so the
-## depth preview and debug frustum match the sun before the first capture.
-## Copies the light's whole basis: the camera is exactly parallel to it, roll
-## included, rather than only facing the same way under a world-up constraint.
-## The camera is placed at the same origin [method capture_at] would use for
-## this node's position, so the origin marker marks a real camera position
-## instead of staying at the rig's default spot.
+## Aims the viewport camera parallel to the scene's directional light and fits
+## its orthographic frustum around `aabb` in light space. Using the AABB's eight
+## corners instead of a fixed half extent keeps every texel on the segment and
+## its scenery, which is the cheapest way to raise shadow-map density.
+##
+## `aabb` must be in world space. It is padded by [constant FIT_PADDING] to make
+## room for casters standing on the floor and for shadows reaching past its edge.
 func _aim_parallel_to_sun(aabb: AABB) -> void:
 	var light := sun_light
-	if light == null or not is_instance_valid(light) or not light.is_inside_tree():
-		light = _find_sun_light()
 	if light == null:
+		push_error("Unable to find the main light.")
 		return
-	_basis = light.global_transform.basis.orthonormalized()
-	_sun = -_basis.z.normalized()
-	_center = global_position
-	_center = aabb.get_center()
-	var origin := _center - _sun * half_extent
+	_sun = -light.global_transform.basis.z.normalized()
+	var light_basis := light.global_transform.basis.orthonormalized()
+	# The light's roll is arbitrary. Around the sun axis, the projection of an
+	# AABB is a hexagon, and the smallest enclosing rectangle has one edge along
+	# one of the three projected world axes. Try those three rolls.
+	var right := _best_roll_right(aabb, light_basis.x, light_basis.y)
+	# Camera looks along -Z = sun, so basis.z = -sun. For a right-handed basis
+	# y = z x x = (-sun) x right = right x sun. Using sun x right here mirrors
+	# the camera and shifts the fitted rectangle toward the top of the tile.
+	var up := right.cross(_sun).normalized()
+	_basis = Basis(right, up, -_sun)
+	var min_xy := Vector2(INF, INF)
+	var max_xy := Vector2(-INF, -INF)
+	var min_depth := INF
+	var max_depth := -INF
+	for corner: Vector3 in _aabb_corners(aabb):
+		var offset := corner - aabb.get_center()
+		var xy := Vector2(offset.dot(right), offset.dot(up))
+		var depth := offset.dot(_sun)
+		min_xy = min_xy.min(xy)
+		max_xy = max_xy.max(xy)
+		min_depth = minf(min_depth, depth)
+		max_depth = maxf(max_depth, depth)
+
+	var pad := FIT_PADDING
+	var center_xy := (min_xy + max_xy) * 0.5
+	var half_x := (max_xy.x - min_xy.x) * 0.5 + pad
+	var half_y := (max_xy.y - min_xy.y) * 0.5 + pad
+	_center = aabb.get_center() + right * center_xy.x + up * center_xy.y
+
+	var origin_depth := min_depth - pad
+	var origin := _center + _sun * origin_depth
+	_far = max_depth - min_depth + pad * 2.0
+	var aspect := float(_viewport.size.x) / float(_viewport.size.y)
+	# keep_aspect == KEEP_HEIGHT: size is vertical, horizontal is size * aspect.
+	var size := maxf(half_y * 2.0, half_x * 2.0 / aspect)
+	_camera.set_orthogonal(size, maxf(near, 0.001), _far)
 	_camera.global_transform = Transform3D(_basis, origin)
+	_layout_debug_wire()
 	_update_debug_wire()
+
+
+## Returns the in-plane axis that yields the smallest area bounding rectangle
+## when the AABB corners are projected around the sun. The projection is a
+## hexagon whose edges come from the three world axes, so one of those three
+## directions is always the optimal roll.
+static func _best_roll_right(
+	aabb: AABB, base_right: Vector3, base_up: Vector3
+) -> Vector3:
+	var corners := _aabb_corners(aabb)
+	var center := aabb.get_center()
+	var best_right := base_right
+	var best_area := INF
+	for axis: Vector3 in [Vector3.RIGHT, Vector3.UP, Vector3.BACK]:
+		var angle := atan2(axis.dot(base_up), axis.dot(base_right))
+		var sine := sin(angle)
+		var cosine := cos(angle)
+		var right := base_right * cosine + base_up * sine
+		var up := base_up * cosine - base_right * sine
+		var low := Vector2(INF, INF)
+		var high := Vector2(-INF, -INF)
+		for corner: Vector3 in corners:
+			var offset := corner - center
+			var xy := Vector2(offset.dot(right), offset.dot(up))
+			low = low.min(xy)
+			high = high.max(xy)
+		var area := (high.x - low.x) * (high.y - low.y)
+		if area < best_area:
+			best_area = area
+			best_right = right
+	return best_right
+
+
+static func _aabb_corners(aabb: AABB) -> Array:
+	return range(8).map(func(x): return aabb.get_endpoint(x))
 
 func get_sun_view_proj() -> Projection:
 	var view := Projection(_camera.global_transform.affine_inverse())
 	return _camera.get_camera_projection() * view
-
-
-## First lit directional light in the scene, mirroring how the tree shadows
-## pick their sun. Cached in `sun_light` for subsequent calls.
-func _find_sun_light() -> DirectionalLight3D:
-	for node in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
-		var light := node as DirectionalLight3D
-		if light != null and light.visible and light.light_energy > 0.0:
-			sun_light = light
-			return light
-	return null
-
-
-## Aims the sun camera at `center` and renders the depth map once.
-## `sun` is the direction the light travels (normalized internally).
-func capture_at(center: Vector3, sun: Vector3) -> void:
-	if _camera == null or sun.length_squared() < 0.0001:
-		return
-	_center = center
-	_sun = sun.normalized()
-	_basis = Basis.looking_at(_sun, Vector3.UP)
-	var origin := center - _sun * half_extent
-	_camera.global_transform = Transform3D(_basis, origin)
-	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-	_update_debug_wire()
 
 
 ## The captured depth texture. Remains valid until the next capture or free.

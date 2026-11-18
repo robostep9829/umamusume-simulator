@@ -512,14 +512,25 @@ func _skin_floor(body: Node3D, provider: BiomeProvider) -> void:
 		return
 	floor_instance.material_override = provider.skirt_material()
 
+## Conservative upper bound for scenery height above a track segment's floor.
+## Used to give the shadow frustum vertical room without traversing the props.
+const SHADOW_CASTER_HEIGHT := 20.0
+
 ## Connects secondary world shadowmap to the road's additional pass
 func connect_shadow_cache(index: int, texture: Texture2D, projection: Projection) -> AABB:
-	var floor_instance := track._body_for_slot(index).get_node_or_null("Floor")
+	var body := track._body_for_slot(index)
+	var floor_instance := body.get_node_or_null("Floor")
 	if floor_instance.material_override.next_pass is ShaderMaterial:
 		var shadow_material := floor_instance.material_override.next_pass as ShaderMaterial
 		shadow_material.set_shader_parameter("sun_depth", texture)
 		shadow_material.set_shader_parameter("sun_view_proj", projection)
-		return (floor_instance as MeshInstance3D).get_aabb()
+		# The floor AABB already spans the segment's lateral extent (road plus
+		# verge). The only extra room the shadow fit needs is caster height
+		# above that flat floor, so extend Y instead of walking the scenery.
+		var floor_mesh := floor_instance as MeshInstance3D
+		var fit_aabb: AABB = floor_mesh.global_transform * floor_mesh.get_aabb()
+		fit_aabb.size.y = maxf(fit_aabb.size.y, SHADOW_CASTER_HEIGHT)
+		return fit_aabb
 	else:
 		push_error("Cannot access the floor mesh. Maybe the biome manager is not initialized yet.")
 		return AABB(Vector3.ZERO, Vector3.ONE)

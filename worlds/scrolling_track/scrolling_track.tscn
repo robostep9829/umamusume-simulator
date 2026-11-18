@@ -34,9 +34,11 @@ player_data = ExtResource("4_pdat")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=823063132]
 transform = Transform3D(0.9236814, -0.27753508, -0.2641728, 0.37862152, 0.7669435, 0.51811534, 0.058810413, -0.57859504, 0.813492, 0, 0.76838285, -0.9386827)
 light_color = Color(1, 0.9490196, 0.76862746, 1)
+shadow_enabled = true
 directional_shadow_mode = 1
+directional_shadow_split_1 = 0.287
 directional_shadow_fade_start = 1.0
-directional_shadow_max_distance = 6.0
+directional_shadow_max_distance = 5.2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=931496456]
 environment = ExtResource("4_la2pr")
@@ -65,8 +67,9 @@ world_environment = NodePath("../WorldEnvironment")
 
 [node name="SunDepthCapture" type="Node3D" parent="." unique_id=807133747 node_paths=PackedStringArray("viewport_container", "sun_light", "biome_director")]
 script = ExtResource("15_3k6xb")
-tile_size = 4096
+tile_size = 512
 near = 0.2
+show_debug = false
 debug_thickness = 1.0
 viewport_container = NodePath("../Control/TextureRect")
 sun_light = NodePath("../DirectionalLight3D")

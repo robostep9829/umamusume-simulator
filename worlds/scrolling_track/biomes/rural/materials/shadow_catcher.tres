@@ -7,5 +7,5 @@ render_priority = 0
 shader = ExtResource("1_i0lpr")
 shader_parameter/sun_view_proj = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 shader_parameter/shadow_color = Color(0.04, 0.08, 0.04, 1)
-shader_parameter/shadow_strength = 0.6
-shader_parameter/depth_bias = 0.01
+shader_parameter/shadow_strength = 0.3370000160075
+shader_parameter/depth_bias = 0.001
