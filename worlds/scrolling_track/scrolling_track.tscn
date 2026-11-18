@@ -13,7 +13,10 @@
 [ext_resource type="ArrayMesh" uid="uid://ckf2mmjx46y6r" path="res://worlds/scrolling_track/floor_segments/skirt_straight.obj" id="11_kvml8"]
 [ext_resource type="Material" uid="uid://bpos7h0cxwgln" path="res://worlds/scrolling_track/biomes/rural/materials/skirts_grassy.tres" id="12_5fob0"]
 [ext_resource type="ArrayMesh" uid="uid://ofo03d011vj3" path="res://worlds/scrolling_track/floor_segments/skirt_turn_left_5deg.obj" id="12_7xr46"]
+[ext_resource type="Script" uid="uid://bb2fryp4c4pbm" path="res://scripts/props/sun_depth_capture.gd" id="15_3k6xb"]
 [ext_resource type="Compositor" uid="uid://uyehki6wshxb" path="res://environment/compositor/compositor.tres" id="comp_mblur"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_3k6xb"]
 
 [node name="ScrollingTrack" type="Node3D" unique_id=97728838]
 
@@ -26,13 +29,11 @@ straight_max = 3
 
 [node name="Player" parent="." unique_id=2027806480 instance=ExtResource("3_play")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35502017, 0)
-auto_run_delay = 5.0
 player_data = ExtResource("4_pdat")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=823063132]
 transform = Transform3D(0.9236814, -0.27753508, -0.2641728, 0.37862152, 0.7669435, 0.51811534, 0.058810413, -0.57859504, 0.813492, 0, 0.76838285, -0.9386827)
 light_color = Color(1, 0.9490196, 0.76862746, 1)
-shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_fade_start = 1.0
 directional_shadow_max_distance = 6.0
@@ -43,6 +44,7 @@ compositor = ExtResource("comp_mblur")
 
 [node name="StraightPreview" type="MeshInstance3D" parent="." unique_id=1591104222]
 process_mode = 4
+visible = false
 cast_shadow = 0
 mesh = ExtResource("5_7g5pp")
 surface_material_override/0 = ExtResource("6_7g5pp")
@@ -61,6 +63,16 @@ track = NodePath("../TrackManager")
 playlist = ExtResource("9_playlist")
 world_environment = NodePath("../WorldEnvironment")
 
+[node name="SunDepthCapture" type="Node3D" parent="." unique_id=807133747 node_paths=PackedStringArray("viewport_container", "sun_light", "biome_director")]
+script = ExtResource("15_3k6xb")
+tile_size = 4096
+near = 0.2
+debug_thickness = 1.0
+viewport_container = NodePath("../Control/TextureRect")
+sun_light = NodePath("../DirectionalLight3D")
+biome_director = NodePath("../BiomeDirector")
+metadata/_custom_type_script = "uid://bb2fryp4c4pbm"
+
 [node name="DebugOverlay" type="CanvasLayer" parent="." unique_id=1314205677 node_paths=PackedStringArray("track", "director", "player")]
 script = ExtResource("10_debug")
 track = NodePath("../TrackManager")
@@ -68,6 +80,7 @@ director = NodePath("../BiomeDirector")
 player = NodePath("../Player")
 
 [node name="SkirtStraightPreview" type="MeshInstance3D" parent="." unique_id=871020402]
+visible = false
 cast_shadow = 0
 mesh = ExtResource("11_kvml8")
 surface_material_override/0 = ExtResource("12_5fob0")
@@ -76,3 +89,28 @@ surface_material_override/0 = ExtResource("12_5fob0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 visible = false
 mesh = ExtResource("12_7xr46")
+
+[node name="Control" type="Control" parent="." unique_id=235773759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1151741046]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -277.0
+offset_top = -105.0
+offset_bottom = 105.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_3k6xb")
+expand_mode = 2
+stretch_mode = 4

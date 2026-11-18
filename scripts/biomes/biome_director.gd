@@ -512,7 +512,17 @@ func _skin_floor(body: Node3D, provider: BiomeProvider) -> void:
 		return
 	floor_instance.material_override = provider.skirt_material()
 
-
+## Connects secondary world shadowmap to the road's additional pass
+func connect_shadow_cache(index: int, texture: Texture2D, projection: Projection) -> AABB:
+	var floor_instance := track._body_for_slot(index).get_node_or_null("Floor")
+	if floor_instance.material_override.next_pass is ShaderMaterial:
+		var shadow_material := floor_instance.material_override.next_pass as ShaderMaterial
+		shadow_material.set_shader_parameter("sun_depth", texture)
+		shadow_material.set_shader_parameter("sun_view_proj", projection)
+		return (floor_instance as MeshInstance3D).get_aabb()
+	else:
+		push_error("Cannot access the floor mesh. Maybe the biome manager is not initialized yet.")
+		return AABB(Vector3.ZERO, Vector3.ONE)
 
 func _rebuild_decoration(
 	body: Node3D, segment: TrackSegment, provider: BiomeProvider, element_index: int
