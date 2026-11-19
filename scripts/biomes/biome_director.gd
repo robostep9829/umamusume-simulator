@@ -73,6 +73,8 @@ const BLENDED_ENVIRONMENT_FIELDS: Array[StringName] = [
 ## Turn the whole biome system off without removing the node.
 @export var enabled: bool = true
 
+signal floor_decorated(element_index: int, body: StaticBody3D)
+
 # body instance id -> {index, provider, segment} of the last build
 var _records: Dictionary = {}
 var _active_provider: BiomeProvider
@@ -493,6 +495,7 @@ func _skin_road(
 		mesh_instance.mesh = road_mesh
 	mesh_instance.material_override = provider.road_material(segment, variant)
 	_skin_floor(body, provider)
+	floor_decorated.emit(element_index, body)
 
 
 ## The ground the road stands on, at the priority the biome asks for.
@@ -515,25 +518,30 @@ func _skin_floor(body: Node3D, provider: BiomeProvider) -> void:
 ## Conservative upper bound for scenery height above a track segment's floor.
 ## Used to give the shadow frustum vertical room without traversing the props.
 const SHADOW_CASTER_HEIGHT := 20.0
+class TransformAndAABB:
+	var transform: Transform3D
+	var aabb: AABB
+
+static func get_chunk_transform_and_aabb(floor: StaticBody3D) -> TransformAndAABB:
+	#var floor := track._body_for_slot(index)
+	var result = TransformAndAABB.new()
+	result.transform = floor.transform
+	result.aabb = floor.get_node_or_null("Floor").get_aabb()
+	return result
 
 ## Connects secondary world shadowmap to the road's additional pass
-func connect_shadow_cache(index: int, texture: Texture2D, projection: Projection) -> AABB:
-	var body := track._body_for_slot(index)
-	var floor_instance := body.get_node_or_null("Floor")
+static func connect_shadow_cache(body: StaticBody3D, texture: Texture2D, projection: Projection) -> void:
+	#var body := track._body_for_slot(index)
+	var floor_instance := body.get_node_or_null("Floor") as MeshInstance3D
 	if floor_instance.material_override.next_pass is ShaderMaterial:
-		var shadow_material := floor_instance.material_override.next_pass as ShaderMaterial
+		var floor_material = floor_instance.material_override.duplicate() as Material
+		var shadow_material := floor_material.next_pass.duplicate() as ShaderMaterial
 		shadow_material.set_shader_parameter("sun_depth", texture)
 		shadow_material.set_shader_parameter("sun_view_proj", projection)
-		# The floor AABB already spans the segment's lateral extent (road plus
-		# verge). The only extra room the shadow fit needs is caster height
-		# above that flat floor, so extend Y instead of walking the scenery.
-		var floor_mesh := floor_instance as MeshInstance3D
-		var fit_aabb: AABB = floor_mesh.global_transform * floor_mesh.get_aabb()
-		fit_aabb.size.y = maxf(fit_aabb.size.y, SHADOW_CASTER_HEIGHT)
-		return fit_aabb
+		floor_material.next_pass = shadow_material
+		floor_instance.material_override = floor_material
 	else:
 		push_error("Cannot access the floor mesh. Maybe the biome manager is not initialized yet.")
-		return AABB(Vector3.ZERO, Vector3.ONE)
 
 func _rebuild_decoration(
 	body: Node3D, segment: TrackSegment, provider: BiomeProvider, element_index: int

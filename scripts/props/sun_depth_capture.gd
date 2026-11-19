@@ -32,33 +32,40 @@ const FIT_PADDING := 4.0
 @export var near: float = 0.01
 @export var show_debug: bool = true
 @export var debug_thickness: float = 2.0
-@export var viewport_container: Node = null
+@export var viewport_container: VBoxContainer = null
 ## Sun the capture camera is aimed along. Must be assigned in the inspector;
 ## without it the capture is skipped and an error is reported.
 @export var sun_light: DirectionalLight3D = null
 @export var biome_director: BiomeDirector = null
 
-var _viewport: SubViewport
-var _camera: Camera3D
+# var _viewport: SubViewport
+# var _camera: Camera3D
 var _quad: MeshInstance3D
 var _debug_root: Node3D
 var _debug_segments: Array[MeshInstance3D] = []
-var _center := Vector3.ZERO
+# var _center := Vector3.ZERO
 var _sun := Vector3.FORWARD
-var _basis := Basis.IDENTITY
+# var _basis := Basis.IDENTITY
 var _far: float = 128.0
 
 
 func _ready() -> void:
-	_viewport = SubViewport.new()
-	_viewport.name = "SunDepthViewport"
+	# Has to be loaded earlier that `BiomeDirector`, because it fires _replenish event
+	biome_director.floor_decorated.connect(_on_floor_decorated)
+	
+	
+func _on_floor_decorated(element_index: int, body: StaticBody3D) -> void:
+	if element_index > 2:
+		return
+	var _viewport = SubViewport.new()
+	_viewport.name = "SunDepthViewport@" + str(element_index)
 	_viewport.size = Vector2i(4*tile_size, tile_size)
 	_viewport.use_hdr_2d = true
 	# One-shot render; re-arm with UPDATE_ONCE when the capture must refresh.
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_viewport)
 
-	_camera = Camera3D.new()
+	var _camera = Camera3D.new()
 	_camera.name = "SunCamera"
 	_camera.environment = Environment.new()
 	_camera.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
@@ -67,12 +74,10 @@ func _ready() -> void:
 	#_camera.cull_mask = SCENE_LAYERS | CAPTURE_MASK
 	_viewport.add_child(_camera)
 
-	_build_debug_wire()
-	# Bounding box of the first track segment
-	const FIRST_AABB: AABB = AABB(Vector3(-100, 0.0, -100), Vector3(200, 0.0, 100))
-	# This func updates the debug wire
-	_aim_parallel_to_sun(FIRST_AABB)
-	var tile_aabb := biome_director.connect_shadow_cache(0, _viewport.get_texture(), get_sun_view_proj())
+	#_build_debug_wire(_camera)
+	var chunk_aabb = biome_director.get_chunk_transform_and_aabb(body)
+	_aim_parallel_to_sun(chunk_aabb.aabb, chunk_aabb.transform, _camera, _viewport)
+	biome_director.connect_shadow_cache(body, _viewport.get_texture(), get_sun_view_proj(_camera))
 
 	var material := ShaderMaterial.new()
 	material.shader = CAPTURE_SHADER
@@ -80,15 +85,17 @@ func _ready() -> void:
 	fullscreen_quad.material = material
 	var mesh_node: MeshInstance3D = MeshInstance3D.new()
 	mesh_node.mesh = fullscreen_quad
-	_viewport.add_child(mesh_node)
-	
-	(viewport_container as TextureRect).texture = get_texture()
-	
+	_camera.add_child(mesh_node)
+
+	if element_index < 3:
+		var texture_rect := viewport_container.get_node("TextureRect%d" % (element_index + 1))
+		texture_rect.texture = _viewport.get_texture()
+	# (viewport_container as TextureRect).texture = get_texture()
 	
 ## Builds a twelve-edge box that mirrors the capture camera's frustum. Each
 ## edge is a stretched unit box so the wire has actual thickness and stays
 ## visible from a distance. The whole rig sits on [constant DEBUG_LAYER].
-func _build_debug_wire() -> void:
+func _build_debug_wire(_camera: Camera3D) -> void:
 	_debug_root = Node3D.new()
 	_debug_root.name = "DebugFrustum"
 	# Positioned from the capture camera, never from this node.
@@ -117,7 +124,7 @@ func _build_debug_wire() -> void:
 		_debug_root.add_child(segment)
 		_debug_segments.append(segment)
 
-	_layout_debug_wire()
+	#_layout_debug_wire()
 	_build_debug_origin()
 
 
@@ -146,8 +153,8 @@ func _build_debug_origin() -> void:
 
 ## Lays the edges out in camera-local space: the near and far planes sit at
 ## -near and -far, both spanning the orthographic image rectangle.
-func _layout_debug_wire() -> void:
-	var half_size := _frustum_half_size()
+func _layout_debug_wire(_camera: Camera3D, _viewport: Viewport) -> void:
+	var half_size := _frustum_half_size(_camera, _viewport)
 	var x := half_size.x
 	var y := half_size.y
 	var near_z := -near
@@ -170,7 +177,7 @@ func _layout_debug_wire() -> void:
 
 ## Half-size of the image plane. `_camera.size` is the vertical extent unless
 ## the camera is configured to keep its width instead.
-func _frustum_half_size() -> Vector2:
+func _frustum_half_size(_camera: Camera3D, _viewport: Viewport) -> Vector2:
 	var half := _camera.size * 0.5
 	var aspect := float(_viewport.size.x) / float(_viewport.size.y)
 	if _camera.keep_aspect == Camera3D.KEEP_WIDTH:
@@ -193,7 +200,7 @@ func _set_debug_edge(index: int, from: Vector3, to: Vector3) -> void:
 
 ## Matches the wire to the camera and makes sure the gameplay camera renders
 ## its layer (the sun camera never does).
-func _update_debug_wire() -> void:
+func _update_debug_wire(_camera: Camera3D) -> void:
 	if _debug_root == null:
 		return
 	_debug_root.global_transform = _camera.global_transform
@@ -212,7 +219,7 @@ func _update_debug_wire() -> void:
 ##
 ## `aabb` must be in world space. It is padded by [constant FIT_PADDING] to make
 ## room for casters standing on the floor and for shadows reaching past its edge.
-func _aim_parallel_to_sun(aabb: AABB) -> void:
+func _aim_parallel_to_sun(aabb: AABB, _transform: Transform3D, _camera: Camera3D, _viewport: Viewport) -> void:
 	var light := sun_light
 	if light == null:
 		push_error("Unable to find the main light.")
@@ -227,7 +234,7 @@ func _aim_parallel_to_sun(aabb: AABB) -> void:
 	# y = z x x = (-sun) x right = right x sun. Using sun x right here mirrors
 	# the camera and shifts the fitted rectangle toward the top of the tile.
 	var up := right.cross(_sun).normalized()
-	_basis = Basis(right, up, -_sun)
+	var _basis: Basis = Basis(right, up, -_sun)
 	var min_xy := Vector2(INF, INF)
 	var max_xy := Vector2(-INF, -INF)
 	var min_depth := INF
@@ -245,18 +252,19 @@ func _aim_parallel_to_sun(aabb: AABB) -> void:
 	var center_xy := (min_xy + max_xy) * 0.5
 	var half_x := (max_xy.x - min_xy.x) * 0.5 + pad
 	var half_y := (max_xy.y - min_xy.y) * 0.5 + pad
-	_center = aabb.get_center() + right * center_xy.x + up * center_xy.y
+	var _center: Vector3 = aabb.get_center() + right * center_xy.x + up * center_xy.y
 
 	var origin_depth := min_depth - pad
-	var origin := _center + _sun * origin_depth
+	var origin: Vector3 = _center + _sun * origin_depth
 	_far = max_depth - min_depth + pad * 2.0
 	var aspect := float(_viewport.size.x) / float(_viewport.size.y)
 	# keep_aspect == KEEP_HEIGHT: size is vertical, horizontal is size * aspect.
 	var size := maxf(half_y * 2.0, half_x * 2.0 / aspect)
 	_camera.set_orthogonal(size, maxf(near, 0.001), _far)
 	_camera.global_transform = Transform3D(_basis, origin)
-	_layout_debug_wire()
-	_update_debug_wire()
+	_camera.global_transform.origin += _transform.origin
+	#_layout_debug_wire()
+	#_update_debug_wire()
 
 
 ## Returns the in-plane axis that yields the smallest area bounding rectangle
@@ -293,13 +301,13 @@ static func _best_roll_right(
 static func _aabb_corners(aabb: AABB) -> Array:
 	return range(8).map(func(x): return aabb.get_endpoint(x))
 
-func get_sun_view_proj() -> Projection:
+func get_sun_view_proj(_camera: Camera3D) -> Projection:
 	var view := Projection(_camera.global_transform.affine_inverse())
 	return _camera.get_camera_projection() * view
 
 
 ## The captured depth texture. Remains valid until the next capture or free.
-func get_texture() -> Texture2D:
+func get_texture(_viewport: Viewport) -> Texture2D:
 	if _viewport == null:
 		return null
 	return _viewport.get_texture()
