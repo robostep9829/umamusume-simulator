@@ -6,7 +6,7 @@ const float CUTOFF = 0.618;
 const vec2 SCALE_V = vec2(SCALE);
 const vec2 CUTOFF_V = vec2(CUTOFF);
 
-const vec3 COLOR_PRIMARY = vec3(0.713723, 0.682353, 0.419615);
+const vec3 COLOR_PRIMARY = vec3(0.467772, 0.423266, 0.147031);
 const vec3 COLOR_SECONDARY = vec3(1.0, 1.0, 1.0 );
 
 float rand(float n){return fract(sin(n) * 43758.5453123);}

@@ -17,6 +17,7 @@
 [ext_resource type="ArrayMesh" uid="uid://bqxob26vbbkwu" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_7_006.res" id="11_p303f"]
 [ext_resource type="Material" uid="uid://k1pxdh32ldyx" path="res://worlds/team_facility/materials/Material_0.tres" id="12_q2uil"]
 [ext_resource type="Shader" uid="uid://gg6thgdavj5p" path="res://worlds/team_facility/materials/shader/metal_locker.gdshader" id="13_rxisq"]
+[ext_resource type="Shader" uid="uid://pb2st0febvfa" path="res://worlds/team_facility/materials/shader/tiled_floor.gdshader" id="15_mcl0h"]
 [ext_resource type="ArrayMesh" uid="uid://j10fpm8qppc7" path="res://worlds/team_facility/meshes/ChangingRoom_Cube_002.res" id="57_s21rb"]
 [ext_resource type="ArrayMesh" uid="uid://jr63l6dm7ggk" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_003.res" id="58_50tpl"]
 [ext_resource type="ArrayMesh" uid="uid://4mw01ceyttam" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_0_0032.res" id="59_804x0"]
@@ -35,8 +36,11 @@
 [ext_resource type="ArrayMesh" uid="uid://cttotnv6pjmsn" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_3_002.res" id="71_7lx03"]
 [ext_resource type="ArrayMesh" uid="uid://cm1aiwvgd56v8" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_4_002.res" id="72_6kugu"]
 [ext_resource type="ArrayMesh" uid="uid://ca2mjr35nng7l" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_5_002.res" id="73_f6brm"]
+[ext_resource type="PackedScene" uid="uid://cx8f1qv0uq88g" path="res://prefabs/npc.tscn" id="73_nvelt"]
 [ext_resource type="ArrayMesh" uid="uid://b80462bna7y2p" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_6_002.res" id="74_jasbp"]
+[ext_resource type="Resource" uid="uid://ck8dx66csso42" path="res://models/Matikanetannhauser/matitan.tres" id="74_rxsvs"]
 [ext_resource type="ArrayMesh" uid="uid://cyc474vhhd1tf" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_7_002.res" id="75_ema7h"]
+[ext_resource type="PackedScene" uid="uid://dcp1jgpr6271c" path="res://ui/main_menu/main_menu.tscn" id="75_rxsvs"]
 [ext_resource type="ArrayMesh" uid="uid://ca2dsejwyy1el" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_8_002.res" id="76_8n4co"]
 [ext_resource type="ArrayMesh" uid="uid://cfq5l5dg0yqgv" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_8_0022.res" id="77_epgeo"]
 [ext_resource type="ArrayMesh" uid="uid://d2nfi8vfofmnq" path="res://worlds/team_facility/meshes/ChangingRoom_Mesh_9_002.res" id="78_yd7ar"]
@@ -188,6 +192,10 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_a02cd")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0eir"]
+render_priority = 0
+shader = ExtResource("15_mcl0h")
+
 [sub_resource type="Environment" id="Environment_f8vfj"]
 background_mode = 1
 sky = ExtResource("3_mmhed")
@@ -197,8 +205,6 @@ fog_density = 0.02
 fog_sky_affect = 0.54
 adjustment_enabled = true
 adjustment_color_correction = ExtResource("69_q2uil")
-
-[sub_resource type="BoxMesh" id="BoxMesh_waqk3"]
 
 [node name="Node3D" type="Node3D" unique_id=1321502246]
 
@@ -349,6 +355,7 @@ mesh = SubResource("ArrayMesh_mcl0h")
 [node name="Plane" type="MeshInstance3D" parent="." unique_id=207001661]
 transform = Transform3D(2.71, 0, 0, 0, 2.71, 0, 0, 0, 2.71, 0.28985763, 0.001, 0.2882337)
 mesh = ExtResource("2_mmhed")
+surface_material_override/0 = SubResource("ShaderMaterial_m0eir")
 
 [node name="Sink" type="Node3D" parent="." unique_id=749125411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7355253, 0, -2.187143)
@@ -623,6 +630,9 @@ texel_scale = 2.0
 generate_probes_subdiv = 0
 light_data = ExtResource("4_mmhed")
 
+[node name="LightmapProbe" type="LightmapProbe" parent="LightmapGI" unique_id=1251680305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.990376, 0)
+
 [node name="Static" type="Node3D" parent="." unique_id=1514008577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20067441, 0)
 
@@ -659,7 +669,12 @@ shadow_enabled = true
 shadow_caster_mask = 4294967294
 area_size = Vector2(0.185, 4.275)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=665213529]
-transform = Transform3D(0.33391905, 0, 0, 0, 0.45012832, 0, 0, 0, 0.47452295, 0.030290365, 0.54540706, 0.23432949)
-layers = 3
-mesh = SubResource("BoxMesh_waqk3")
+[node name="NPCController" parent="." unique_id=1978801225 instance=ExtResource("73_nvelt")]
+transform = Transform3D(-0.54317456, 0, -0.8396198, 0, 1, 0, 0.8396198, 0, -0.54317456, -1.327, 0, -0.704)
+player_data = ExtResource("74_rxsvs")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1254623363]
+transform = Transform3D(0.24022803, 0, 0.9707165, 0, 1, 0, -0.9707165, 0, 0.24022803, 0.278, 1.223, 0.155)
+fov = 32.7
+
+[node name="MainMenu" parent="." unique_id=1586501527 instance=ExtResource("75_rxsvs")]

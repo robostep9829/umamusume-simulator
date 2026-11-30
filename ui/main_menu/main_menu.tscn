@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dcp1jgpr6271c"]
+
+[node name="MainMenu" type="Control" unique_id=1586501527]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuArea" type="Control" parent="." unique_id=1693250916]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 1
+anchor_right = 0.46
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MenuMargin" type="MarginContainer" parent="MenuArea" unique_id=1293071092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 96
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 64
+
+[node name="MenuStack" type="VBoxContainer" parent="MenuArea/MenuMargin" unique_id=1146165507]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MenuLabel" type="Label" parent="MenuArea/MenuMargin/MenuStack" unique_id=1931895586]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639, 0.659, 0.694, 1)
+theme_override_font_sizes/font_size = 13
+text = "MAIN MENU"
+
+[node name="LabelSpacer" type="Control" parent="MenuArea/MenuMargin/MenuStack" unique_id=134165522]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuButtons" type="VBoxContainer" parent="MenuArea/MenuMargin/MenuStack" unique_id=1149585605]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NewGame" type="Button" parent="MenuArea/MenuMargin/MenuStack/MenuButtons" unique_id=1131843788]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "New Game"
+
+[node name="Continue" type="Button" parent="MenuArea/MenuMargin/MenuStack/MenuButtons" unique_id=1956551264]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Continue"
+
+[node name="SecondaryButtons" type="HBoxContainer" parent="MenuArea/MenuMargin/MenuStack/MenuButtons" unique_id=1179681476]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Settings" type="Button" parent="MenuArea/MenuMargin/MenuStack/MenuButtons/SecondaryButtons" unique_id=1780808131]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings"
+
+[node name="Credits" type="Button" parent="MenuArea/MenuMargin/MenuStack/MenuButtons/SecondaryButtons" unique_id=320831247]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Credits"
+
+[node name="Quit" type="Button" parent="MenuArea/MenuMargin/MenuStack/MenuButtons/SecondaryButtons" unique_id=946912050]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quit"
+
+[node name="CharacterSlot" type="Control" parent="." unique_id=1450466451]
+layout_mode = 1
+anchor_left = 0.46
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

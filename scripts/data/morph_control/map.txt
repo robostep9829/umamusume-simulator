@@ -55,3 +55,4 @@
 口右  ->  ['Mouth_53_0(Offset_R)[M_Face]']
 口横広げ  ->  ['Mouth_54_0(Scale_U)[M_Face]']
 口横狭い  ->  ['Mouth_55_0(Scale_D)[M_Face]']
+BrowsGentle -> ['EyeBrow_2_R(WaraiB)[M_Face]', 'EyeBrow_2_L(WaraiB)[M_Face]']

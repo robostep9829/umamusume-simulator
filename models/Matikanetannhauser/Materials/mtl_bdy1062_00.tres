@@ -15,6 +15,5 @@ orm_texture = ExtResource("3_x5lwt")
 normal_enabled = true
 normal_texture = ExtResource("3_2cmn1")
 ao_enabled = true
-ao_light_affect = 0.4
 backlight_enabled = true
 backlight_texture = ExtResource("2_2rdf8")

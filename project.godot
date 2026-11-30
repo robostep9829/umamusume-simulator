@@ -41,6 +41,10 @@ version_control/autoload_on_startup=true
 
 enabled=PackedStringArray("res://addons/rider-plugin/plugin.cfg")
 
+[gui]
+
+theme/custom="res://ui/themes/new_theme.tres"
+
 [input]
 
 move_forward={

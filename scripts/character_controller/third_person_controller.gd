@@ -12,6 +12,7 @@ class_name ThirdPersonController
 # Auto run: after N seconds without any movement input the character runs
 # forward on its own. Pressing "move_back" interrupts it. 0 disables.
 @export var auto_run_delay: float = 0.0
+# TODO! Disable fog for character materials
 
 ## Camera tuning
 @export var mouse_sensitivity: float = 0.003

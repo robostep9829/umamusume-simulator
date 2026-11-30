@@ -1,7 +1,14 @@
-[gd_resource type="Resource" script_class="MorphControl" format=3 uid="uid://ljvwbivydehb"]
+[gd_resource type="Resource" script_class="MorphControl" format=3 uid="uid://dogtuffh53obj"]
 
 [ext_resource type="Script" uid="uid://dhjm6qjraw5qs" path="res://scripts/data/morph_control/morph_control_entry.gd" id="1_v4lq7"]
 [ext_resource type="Script" uid="uid://ca3m1rx7dekka" path="res://scripts/data/morph_control/morph_control.gd" id="2_lmud1"]
+
+[sub_resource type="Resource" id="Resource_4b30x"]
+script = ExtResource("1_v4lq7")
+names = Dictionary[int, StringName]({
+0: &"EyeBrow_2_R(WaraiB)[M_Face]",
+1: &"EyeBrow_2_L(WaraiB)[M_Face]"
+})
 
 [sub_resource type="Resource" id="Resource_qalxi"]
 script = ExtResource("1_v4lq7")
@@ -350,6 +357,7 @@ names = Dictionary[int, StringName]({
 [resource]
 script = ExtResource("2_lmud1")
 entities = Dictionary[StringName, ExtResource("1_v4lq7")]({
+&"BrowsGentle": SubResource("Resource_4b30x"),
 &"~~": SubResource("Resource_qalxi"),
 &"ω□": SubResource("Resource_plofa"),
 &"□": SubResource("Resource_rokn4"),
