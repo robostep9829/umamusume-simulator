@@ -4,6 +4,7 @@
 
 [resource]
 render_priority = -1
+disable_fog = true
 albedo_texture = ExtResource("1_oej34")
 normal_enabled = true
 ao_enabled = true

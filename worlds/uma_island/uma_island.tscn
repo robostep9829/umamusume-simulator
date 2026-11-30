@@ -6,10 +6,10 @@
 [ext_resource type="ArrayMesh" uid="uid://cobx4l3bbhs5a" path="res://worlds/scrolling_track/props/rural/leaf_mesh.tres" id="4_cc07c"]
 [ext_resource type="Material" uid="uid://cyf877vmtffqu" path="res://worlds/uma_island/materials/water.tres" id="5_4ygcm"]
 [ext_resource type="Environment" uid="uid://cwd3w67jcb3xr" path="res://environment/new_environment.tres" id="6_1s6q0"]
-[ext_resource type="Compositor" path="res://environment/compositor/compositor.tres" id="comp_mblur"]
 [ext_resource type="Script" uid="uid://bpkcxjs7n20gk" path="res://scripts/animated_leaves/particle_tree.gd" id="8_bxm4f"]
 [ext_resource type="ArrayMesh" uid="uid://cu4j5daeqc0pi" path="res://worlds/scrolling_track/props/rural/trunk.obj" id="9_cc07c"]
 [ext_resource type="Material" uid="uid://cngf66gdqkvb5" path="res://worlds/uma_island/materials/track_overlay.tres" id="10_cc07c"]
+[ext_resource type="Compositor" uid="uid://uyehki6wshxb" path="res://environment/compositor/compositor.tres" id="comp_mblur"]
 [ext_resource type="Script" uid="uid://bk4gyp2sd1ylo" path="res://scripts/tools/place_reflection_probes.gd" id="script_probes"]
 
 [sub_resource type="MultiMesh" id="MultiMesh_bxm4f"]
@@ -2285,7 +2285,6 @@ probe_size = Vector3(32, 10, 32)
 
 [node name="CharacterBody3D" parent="." unique_id=2027806480 instance=ExtResource("3_4ygcm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.98837, 2.0478241, 8.293295)
-auto_run_delay = 0.0
 player_data = ExtResource("4_bxm4f")
 
 [node name="Tree" type="Node3D" parent="." unique_id=743876496]

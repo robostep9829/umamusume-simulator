@@ -5,6 +5,7 @@
 [resource]
 resource_name = "mtl_chr1062_00_eye"
 render_priority = -1
+disable_fog = true
 albedo_texture = ExtResource("1_6g4va")
 metallic = 0.28
 roughness = 0.34

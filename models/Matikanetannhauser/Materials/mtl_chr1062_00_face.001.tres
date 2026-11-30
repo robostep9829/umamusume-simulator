@@ -6,6 +6,7 @@
 [resource]
 render_priority = -1
 diffuse_mode = 2
+disable_fog = true
 albedo_texture = ExtResource("1_xfhtx")
 orm_texture = ExtResource("2_8hkdv")
 ao_enabled = true

@@ -10,6 +10,7 @@ render_priority = -1
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
+disable_fog = true
 albedo_texture = ExtResource("1_2rdf8")
 orm_texture = ExtResource("3_x5lwt")
 normal_enabled = true
