@@ -4,7 +4,6 @@
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_56iun"]
 panorama = ExtResource("1_7lyiw")
-filter = false
 
 [resource]
 sky_material = SubResource("PanoramaSkyMaterial_56iun")

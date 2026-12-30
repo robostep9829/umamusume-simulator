@@ -10,6 +10,15 @@ extends Node3D
 ##
 ## A debug wireframe mirrors the capture camera's frustum so it can be checked
 ## against the scene without opening the SubViewport.
+##
+## Viewports are keyed by the floor body's position in the track's pool, not by
+## its element index: the endless track's element index grows without bound while
+## there are only [member TrackManager.pool_size] bodies (and viewports) alive.
+
+## Emitted after `slot` has rendered a capture, so its texture holds depth rather
+## than an uninitialised render target. Debug UI listens to this to stop showing
+## a blank slot as white.
+signal chunk_captured(slot: int)
 
 const CAPTURE_SHADER: Shader = preload(
 	"res://worlds/scrolling_track/biomes/rural/materials/shaders/sun_depth_capture.gdshader"
@@ -27,71 +36,124 @@ const DEBUG_EDGE_COUNT := 12
 ## Extra light-space metres around the segment AABB: covers tree height above
 ## the floor and shadow reach beyond the segment's seam.
 const FIT_PADDING := 4.0
+const SHADOW_CATCHER_MATERIAL: ShaderMaterial = preload("res://worlds/scrolling_track/biomes/common/materials/shadow_catcher.tres")
 
 @export var tile_size: int = 256
-@export var near: float = 0.01
 @export var show_debug: bool = true
 @export var debug_thickness: float = 2.0
-@export var viewport_container: VBoxContainer = null
+#@export var viewport_container: VBoxContainer = null
 ## Sun the capture camera is aimed along. Must be assigned in the inspector;
 ## without it the capture is skipped and an error is reported.
 @export var sun_light: DirectionalLight3D = null
 @export var biome_director: BiomeDirector = null
 
-# var _viewport: SubViewport
-# var _camera: Camera3D
 var _quad: MeshInstance3D
 var _debug_root: Node3D
 var _debug_segments: Array[MeshInstance3D] = []
 # var _center := Vector3.ZERO
-var _sun := Vector3.FORWARD
+# var _sun := Vector3.FORWARD
 # var _basis := Basis.IDENTITY
-var _far: float = 128.0
+const FAR: float = 128.0
+const NEAR: float = 0.01
+var _empty_environment: Environment = Environment.new()
+var _empty_compositor: Compositor = Compositor.new()
+
+var viewports: Array[SubViewport] = []
+var cameras: Array[Camera3D] = []
+## Pool slots whose viewport has rendered at least once. A [SubViewport] with
+## [constant SubViewport.UPDATE_DISABLED] never allocates valid contents, and a
+## never-rendered render target reads white, so consumers need to know whether a
+## texture is real depth or an empty target.
+var _captured: Dictionary = {}
+var _shadow_passes: Array[ShaderMaterial] = []
 
 
 func _ready() -> void:
-	# Has to be loaded earlier that `BiomeDirector`, because it fires _replenish event
-	biome_director.floor_decorated.connect(_on_floor_decorated)
-	
-	
-func _on_floor_decorated(element_index: int, body: StaticBody3D) -> void:
-	if element_index > 2:
-		return
-	var _viewport = SubViewport.new()
-	_viewport.name = "SunDepthViewport@" + str(element_index)
-	_viewport.size = Vector2i(4*tile_size, tile_size)
-	_viewport.use_hdr_2d = true
-	# One-shot render; re-arm with UPDATE_ONCE when the capture must refresh.
-	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-	add_child(_viewport)
-
-	var _camera = Camera3D.new()
-	_camera.name = "SunCamera"
-	_camera.environment = Environment.new()
-	_camera.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-	_camera.compositor = Compositor.new()
-	# All scene layers plus the capture quad's layer.
-	#_camera.cull_mask = SCENE_LAYERS | CAPTURE_MASK
-	_viewport.add_child(_camera)
-
-	#_build_debug_wire(_camera)
-	var chunk_aabb = biome_director.get_chunk_transform_and_aabb(body)
-	_aim_parallel_to_sun(chunk_aabb.aabb, chunk_aabb.transform, _camera, _viewport)
-	biome_director.connect_shadow_cache(body, _viewport.get_texture(), get_sun_view_proj(_camera))
-
 	var material := ShaderMaterial.new()
 	material.shader = CAPTURE_SHADER
 	var fullscreen_quad: QuadMesh = QuadMesh.new()
 	fullscreen_quad.material = material
-	var mesh_node: MeshInstance3D = MeshInstance3D.new()
-	mesh_node.mesh = fullscreen_quad
-	_camera.add_child(mesh_node)
-
-	if element_index < 3:
-		var texture_rect := viewport_container.get_node("TextureRect%d" % (element_index + 1))
-		texture_rect.texture = _viewport.get_texture()
-	# (viewport_container as TextureRect).texture = get_texture()
 	
+	_empty_environment.resource_name = "Empty environment for shadow capture"
+	_empty_environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	_empty_compositor.resource_name = "Empty compositor for shadow capture"
+	
+	for i in biome_director.track.pool_size:
+		var viewport: SubViewport = SubViewport.new()
+		viewport.size = Vector2i(4*tile_size, tile_size)
+		viewport.use_hdr_2d = true
+		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		viewports.append(viewport)
+
+		var sun_camera: Camera3D = Camera3D.new()
+		sun_camera.name = "SunCamera"
+		# Each capture teleports this camera to a new chunk; it never moves
+		# continuously. With physics interpolation on (the project setting), a
+		# freshly created camera's first render interpolates from its identity
+		# transform, so the first capture comes out as if taken from the world
+		# origin. A second payload is only correct because by then the previous
+		# transform has caught up. The capture needs the exact aimed transform.
+		sun_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		sun_camera.environment = _empty_environment
+		sun_camera.compositor = _empty_compositor
+		# All scene layers plus the capture quad's layer.
+		#_camera.cull_mask = SCENE_LAYERS | CAPTURE_MASK
+		cameras.append(sun_camera)
+
+		var mesh_node: MeshInstance3D = MeshInstance3D.new()
+		mesh_node.mesh = fullscreen_quad
+		mesh_node.visibility_range_end = 2.0
+		# mesh_node.visible = false
+		
+		add_child(viewport)
+		viewport.add_child(sun_camera)
+		sun_camera.add_child(mesh_node)
+	
+	# Has to be loaded earlier than `BiomeDirector`, because it fires _replenish event
+	biome_director.chunk_visibility_changed.connect(_on_chunk_visibility_changed)
+	
+	
+## Captures the floor of `body` into the viewport of the pool slot it occupies.
+## The element index in the signal is deliberately ignored: on an endless track it
+## grows past [member TrackManager.pool_size], while viewports and cameras exist
+## once per pooled body. Indexing them by element index ran off the array as soon
+## as the window advanced.
+func _on_chunk_visibility_changed(_element_index: int, body: StaticBody3D, _revision: int, visible: bool) -> void:
+	if not visible:
+		return
+	if biome_director == null or biome_director.track == null:
+		return
+	var slot := biome_director.track.pool_slot_of(body)
+	if slot < 0 or slot >= viewports.size():
+		return
+	var current_viewport := viewports[slot]
+	var current_camera := cameras[slot]
+	var chunk_aabb: BiomeDirector.TransformAndAABB = BiomeDirector.get_chunk_transform_and_aabb(body)
+	# _aim_parallel_to_sun(chunk_aabb.aabb, chunk_aabb.transform, current_camera, current_viewport, sun_light)
+	aim_floor(footprint_of(biome_director.track._segment_for(_element_index)), body.global_transform, current_camera, current_viewport, sun_light, 20.0)
+	current_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	# From here on the texture is a real depth map; before the first render it is
+	# an empty target and reads white in a TextureRect.
+	_captured[slot] = true
+	chunk_captured.emit(slot)
+
+	var shadow_material := shadow_pass_for(body)
+	var sun_view_proj := get_sun_view_proj(current_camera)
+	await RenderingServer.frame_post_draw
+	if shadow_material != null:
+		shadow_material.set_shader_parameter(&"sun_depth", current_viewport.get_texture())
+		shadow_material.set_shader_parameter(&"sun_view_proj", sun_view_proj)
+
+static func footprint_of(segment: TrackSegment) -> int:
+	if not segment.is_turn():
+		return Footprint.STRAIGHT
+	return Footprint.TURN_RIGHT if segment.direction > 0 else Footprint.TURN_LEFT
+
+## True once the viewport at `slot` has rendered. Consumers previewing the
+## texture should show black until then instead of the empty target's white.
+func has_capture(slot: int) -> bool:
+	return _captured.has(slot)
+
 ## Builds a twelve-edge box that mirrors the capture camera's frustum. Each
 ## edge is a stretched unit box so the wire has actual thickness and stays
 ## visible from a distance. The whole rig sits on [constant DEBUG_LAYER].
@@ -157,8 +219,8 @@ func _layout_debug_wire(_camera: Camera3D, _viewport: Viewport) -> void:
 	var half_size := _frustum_half_size(_camera, _viewport)
 	var x := half_size.x
 	var y := half_size.y
-	var near_z := -near
-	var far_z := -_far
+	var near_z := -NEAR
+	var far_z := -FAR
 	var corners := PackedVector3Array([
 		Vector3(-x, -y, near_z), Vector3(x, -y, near_z),
 		Vector3(x, y, near_z), Vector3(-x, y, near_z),
@@ -217,30 +279,37 @@ func _update_debug_wire(_camera: Camera3D) -> void:
 ## corners instead of a fixed half extent keeps every texel on the segment and
 ## its scenery, which is the cheapest way to raise shadow-map density.
 ##
-## `aabb` must be in world space. It is padded by [constant FIT_PADDING] to make
-## room for casters standing on the floor and for shadows reaching past its edge.
-func _aim_parallel_to_sun(aabb: AABB, _transform: Transform3D, _camera: Camera3D, _viewport: Viewport) -> void:
-	var light := sun_light
-	if light == null:
-		push_error("Unable to find the main light.")
-		return
-	_sun = -light.global_transform.basis.z.normalized()
-	var light_basis := light.global_transform.basis.orthonormalized()
-	# The light's roll is arbitrary. Around the sun axis, the projection of an
+## `aabb` is the floor mesh's local AABB and `xform` its world transform. Fitting
+## the local box and only adding `xform.origin` loses the body's rotation, and a
+## turn is rotated by its accumulated heading: on a 100 m segment a 5 degree turn
+## already moves the far corner several metres, more than [constant FIT_PADDING],
+## so part of the real mesh crossed the near plane and saturated the depth map.
+## Multiplying by the full transform first keeps the fitted box around the real
+## geometry. The box is padded by [constant FIT_PADDING] to make room for casters
+## standing on the floor and for shadows reaching past its edge.
+static func _aim_parallel_to_sun(aabb: AABB, xform: Transform3D, _camera: Camera3D, _viewport: Viewport, _sun_node: DirectionalLight3D) -> void:
+	var _sun: Vector3 = -_sun_node.global_transform.basis.z.normalized()
+	var light_basis := _sun_node.global_transform.basis.orthonormalized()
+	# The AABB is authored in the floor mesh's frame; the fit has to happen in
+	# world space, rotation and all. The corners are transformed individually
+	# rather than fitting `xform * aabb` so a rotated turn keeps its tight fit
+	# instead of the wider axis-aligned box that encloses it.
+	var center := xform * aabb.get_center()
+	var corners := _world_corners(aabb, xform)
 	# AABB is a hexagon, and the smallest enclosing rectangle has one edge along
 	# one of the three projected world axes. Try those three rolls.
-	var right := _best_roll_right(aabb, light_basis.x, light_basis.y)
+	var right := _best_roll_right(corners, center, light_basis.x, light_basis.y)
 	# Camera looks along -Z = sun, so basis.z = -sun. For a right-handed basis
 	# y = z x x = (-sun) x right = right x sun. Using sun x right here mirrors
 	# the camera and shifts the fitted rectangle toward the top of the tile.
 	var up := right.cross(_sun).normalized()
-	var _basis: Basis = Basis(right, up, -_sun)
+	var basis: Basis = Basis(right, up, -_sun)
 	var min_xy := Vector2(INF, INF)
 	var max_xy := Vector2(-INF, -INF)
 	var min_depth := INF
 	var max_depth := -INF
-	for corner: Vector3 in _aabb_corners(aabb):
-		var offset := corner - aabb.get_center()
+	for corner: Vector3 in corners:
+		var offset := corner - center
 		var xy := Vector2(offset.dot(right), offset.dot(up))
 		var depth := offset.dot(_sun)
 		min_xy = min_xy.min(xy)
@@ -252,30 +321,85 @@ func _aim_parallel_to_sun(aabb: AABB, _transform: Transform3D, _camera: Camera3D
 	var center_xy := (min_xy + max_xy) * 0.5
 	var half_x := (max_xy.x - min_xy.x) * 0.5 + pad
 	var half_y := (max_xy.y - min_xy.y) * 0.5 + pad
-	var _center: Vector3 = aabb.get_center() + right * center_xy.x + up * center_xy.y
+	var fitted_center: Vector3 = center + right * center_xy.x + up * center_xy.y
 
 	var origin_depth := min_depth - pad
-	var origin: Vector3 = _center + _sun * origin_depth
-	_far = max_depth - min_depth + pad * 2.0
+	var origin: Vector3 = fitted_center + _sun * origin_depth
+	var far = max_depth - min_depth + pad * 2.0
 	var aspect := float(_viewport.size.x) / float(_viewport.size.y)
 	# keep_aspect == KEEP_HEIGHT: size is vertical, horizontal is size * aspect.
 	var size := maxf(half_y * 2.0, half_x * 2.0 / aspect)
-	_camera.set_orthogonal(size, maxf(near, 0.001), _far)
-	_camera.global_transform = Transform3D(_basis, origin)
-	_camera.global_transform.origin += _transform.origin
-	#_layout_debug_wire()
-	#_update_debug_wire()
+	_camera.set_orthogonal(size, maxf(NEAR, 0.001), far)
+	_camera.global_transform = Transform3D(basis, origin)
+
+enum Footprint {
+	STRAIGHT,
+	TURN_LEFT,
+	TURN_RIGHT,
+}
+
+# (center_x, center_z, half_x, half_z) in segment-local XZ.
+# Right turn is the mirrored left-turn AABB, so its center_x flips sign.
+const FOOTPRINTS: Array[Vector4] = [
+	Vector4(0.0, -50.0, 100.0, 50.0),
+	Vector4(-2.0928955, -56.651558, 102.0928955, 56.651558),
+	Vector4(2.0928955, -56.651558, 102.0928955, 56.651558),
+	]
+
+
+static func aim_floor(
+		footprint_index: int,
+		body_xform: Transform3D,
+		camera: Camera3D,
+		viewport: Viewport,
+		sun_node: DirectionalLight3D,
+		caster_height: float = 0.0,
+		) -> void:
+	var fp: Vector4 = FOOTPRINTS[footprint_index]
+	var sun := -sun_node.global_transform.basis.z.normalized()
+
+	# Use the body transform (no right-turn mirror scale).
+	var u := (body_xform.basis.x * Vector3(1.0, 0.0, 1.0)).normalized()
+	var v := (body_xform.basis.z * Vector3(1.0, 0.0, 1.0)).normalized()
+
+	var half_height := caster_height * 0.5
+	var center := (
+			body_xform.origin
+			+ u * fp.x
+			+ v * fp.y
+			+ Vector3.UP * half_height
+	)
+
+	# Roll: keep the track-width axis along the 2048 px texture width.
+	var right := (u - sun * u.dot(sun)).normalized()
+	var up := right.cross(sun).normalized()
+	var aspect := float(viewport.size.x) / float(viewport.size.y)
+
+	var half_w := fp.z * absf(u.dot(right)) + fp.w * absf(v.dot(right))
+	var half_h := fp.z * absf(u.dot(up)) + fp.w * absf(v.dot(up))
+	var depth_half := fp.z * absf(u.dot(sun)) + fp.w * absf(v.dot(sun))
+
+	if half_height > 0.0:
+		var y := Vector3.UP
+		half_w += half_height * absf(y.dot(right))
+		half_h += half_height * absf(y.dot(up))
+		depth_half += half_height * absf(y.dot(sun))
+
+	var pad := FIT_PADDING
+	var size := maxf(2.0 * (half_h + pad), 2.0 * (half_w + pad) / aspect)
+	var origin := center - sun * (depth_half + pad)
+
+	camera.set_orthogonal(size, maxf(NEAR, 0.001), 2.0 * (depth_half + pad))
+	camera.global_transform = Transform3D(Basis(right, up, -sun), origin)
 
 
 ## Returns the in-plane axis that yields the smallest area bounding rectangle
-## when the AABB corners are projected around the sun. The projection is a
-## hexagon whose edges come from the three world axes, so one of those three
-## directions is always the optimal roll.
+## when the corners are projected around the sun. The projection is a hexagon
+## whose edges come from the three world axes, so one of those three directions
+## is always the optimal roll.
 static func _best_roll_right(
-	aabb: AABB, base_right: Vector3, base_up: Vector3
+	corners: Array, center: Vector3, base_right: Vector3, base_up: Vector3
 ) -> Vector3:
-	var corners := _aabb_corners(aabb)
-	var center := aabb.get_center()
 	var best_right := base_right
 	var best_area := INF
 	for axis: Vector3 in [Vector3.RIGHT, Vector3.UP, Vector3.BACK]:
@@ -297,9 +421,24 @@ static func _best_roll_right(
 			best_right = right
 	return best_right
 
+func shadow_pass_for(body: StaticBody3D) -> ShaderMaterial:
+	if biome_director == null or biome_director.track == null:
+		return null
+	var slot := biome_director.track.pool_slot_of(body)
+	if slot < 0:
+		return null
+	while _shadow_passes.size() <= slot:
+		_shadow_passes.append(null)
+	if _shadow_passes[slot] == null:
+		_shadow_passes[slot] = SHADOW_CATCHER_MATERIAL.duplicate() as ShaderMaterial
+	return _shadow_passes[slot]
 
-static func _aabb_corners(aabb: AABB) -> Array:
-	return range(8).map(func(x): return aabb.get_endpoint(x))
+
+static func _world_corners(aabb: AABB, xform: Transform3D) -> Array:
+	var corners := []
+	for i in 8:
+		corners.append(xform * aabb.get_endpoint(i))
+	return corners
 
 func get_sun_view_proj(_camera: Camera3D) -> Projection:
 	var view := Projection(_camera.global_transform.affine_inverse())

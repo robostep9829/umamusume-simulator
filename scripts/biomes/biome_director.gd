@@ -31,6 +31,20 @@ extends Node3D
 ## handled by the director itself; this is for UI, audio or the camera rig.
 signal biome_changed(provider: BiomeProvider)
 
+## Emitted when a pooled segment enters or leaves the track's forward
+## visibility corridor. `revision` is the content revision of the body's record;
+## a late event can be discarded by comparing it with the current record.
+signal chunk_visibility_changed(
+		element_index: int, body: StaticBody3D, revision: int, visible: bool
+)
+
+## Emitted after the body's road/floor/scenery has been rebuilt. The cached
+## texture still has the previous content; it must be recaptured, not just
+## rebound.
+signal chunk_shadow_dirty(
+		element_index: int, body: StaticBody3D, revision: int
+)
+
 ## Environment fields the director cross-fades. Fields an [Environment] does not
 ## have are skipped, so this stays valid across engine changes. `sky` itself
 ## cannot be blended and is swapped together with the rest of the biome's
@@ -65,6 +79,7 @@ const BLENDED_ENVIRONMENT_FIELDS: Array[StringName] = [
 ## Environment whose atmosphere follows the biome. Optional, but this is what
 ## implements "the sky changes only on biome transition" of LAYERS.md.
 @export var world_environment: WorldEnvironment
+@export var sun_depth_capture: SunDepthCapture
 ## Seed of every decoration layout of the level. 0 means "only the track's own
 ## seed matters".
 @export var decor_seed: int = 0
@@ -72,8 +87,6 @@ const BLENDED_ENVIRONMENT_FIELDS: Array[StringName] = [
 @export var environment_transition_time: float = 2.5
 ## Turn the whole biome system off without removing the node.
 @export var enabled: bool = true
-
-signal floor_decorated(element_index: int, body: StaticBody3D)
 
 # body instance id -> {index, provider, segment} of the last build
 var _records: Dictionary = {}
@@ -89,6 +102,8 @@ var _blend_progress := 1.0
 # already printed, so a report never repeats itself (see _report_once).
 var _problems: PackedStringArray = PackedStringArray()
 var _reported: Dictionary = {}
+# Body instance id -> whether the body is inside the track's forward corridor.
+var _visible_chunks: Dictionary = {}
 
 # Rebuild accounting, for the debug overlay's `build` line and for a test that wants
 # to see how much of the pool a window move re-dresses. Accumulated as the placements
@@ -206,6 +221,67 @@ func _report_once(key: StringName, message: String) -> void:
 	_reported[key] = true
 	push_error(message)
 
+## How far ahead of the player, along the track, a segment can still need a
+## shadow texture. The floor's own cull distance is 250 m; the margin catches a
+## segment whose centre is just outside that range while its leading edge is
+## already in view.
+const CHUNK_VISIBILITY_AHEAD := 300.0
+## A segment's centre may sit behind the player while its far end still reaches
+## into view, so the corridor starts this far behind the player.
+const CHUNK_VISIBILITY_BEHIND := 100.0
+
+## Marks chunks that are ahead of the runner along the track's own arc length.
+## `TrackManager.track_distance_at()` is the authority here - on an endless
+## track it is `_local_s_for()` plus the window base - so the corridor follows
+## curves instead of cutting across them with a single tangent vector.
+func _update_chunk_visibility() -> void:
+	if track == null or track.player == null:
+		return
+	var player_pos := track.player.global_position
+	var player_distance := track.track_distance_at(player_pos)
+	for id in _records:
+		var body := instance_from_id(id) as StaticBody3D
+		if body == null:
+			continue
+		var record: Dictionary = _records[id]
+		var along := _track_offset(
+			track.track_distance_at(_chunk_center(body)), player_distance
+		)
+		var is_chunk_visible := (
+			along >= -CHUNK_VISIBILITY_BEHIND
+			and along <= CHUNK_VISIBILITY_AHEAD
+		)
+		var was_visible: bool = bool(_visible_chunks.get(id, false))
+		if is_chunk_visible == was_visible:
+			continue
+		_visible_chunks[id] = is_chunk_visible
+		chunk_visibility_changed.emit(
+				record["index"], body, 0, is_chunk_visible
+		)
+
+
+## Signed arc-length from `from_distance` to `to_distance` along the track.
+## Positive is ahead. A closed loop wraps at half a lap, so a chunk just after
+## the start line still reads as ahead of one just before it; an endless track
+## has `lap_length() == 0` and needs no wrap.
+func _track_offset(to_distance: float, from_distance: float) -> float:
+	var offset := to_distance - from_distance
+	var lap := track.lap_length()
+	if lap > 0.0:
+		offset = wrapf(offset, -lap * 0.5, lap * 0.5)
+	return offset
+
+
+## World-space centre of the segment's floor. The body origin is the segment's
+## entry point, so the centre - not the origin - is what should be measured
+## against the player's arc length: an entry just behind the player still
+## belongs to a segment that reaches ahead into view.
+static func _chunk_center(body: StaticBody3D) -> Vector3:
+	var floor_instance := body.get_node_or_null("Floor") as MeshInstance3D
+	if floor_instance == null:
+		return body.global_position
+	return floor_instance.global_transform * floor_instance.get_aabb().get_center()
+
 
 func _physics_process(delta: float) -> void:
 	_advance(delta)
@@ -214,6 +290,7 @@ func _physics_process(delta: float) -> void:
 	# the previous frame's - one frame stale exactly when it matters, which is the frame
 	# that froze.
 	_publish_build()
+	_update_chunk_visibility()
 
 
 ## One frame of the director's work: follow the player, dress whatever changed, keep
@@ -495,7 +572,6 @@ func _skin_road(
 		mesh_instance.mesh = road_mesh
 	mesh_instance.material_override = provider.road_material(segment, variant)
 	_skin_floor(body, provider)
-	floor_decorated.emit(element_index, body)
 
 
 ## The ground the road stands on, at the priority the biome asks for.
@@ -513,7 +589,10 @@ func _skin_floor(body: Node3D, provider: BiomeProvider) -> void:
 	var floor_instance := body.get_node_or_null("Floor") as MeshInstance3D
 	if floor_instance == null:
 		return
-	floor_instance.material_override = provider.skirt_material()
+	var base := provider.skirt_material().duplicate()
+	if sun_depth_capture != null:
+		base.next_pass = sun_depth_capture.shadow_pass_for(body as StaticBody3D)
+	floor_instance.material_override = base
 
 ## Conservative upper bound for scenery height above a track segment's floor.
 ## Used to give the shadow frustum vertical room without traversing the props.
@@ -525,23 +604,19 @@ class TransformAndAABB:
 static func get_chunk_transform_and_aabb(floor: StaticBody3D) -> TransformAndAABB:
 	#var floor := track._body_for_slot(index)
 	var result = TransformAndAABB.new()
-	result.transform = floor.transform
-	result.aabb = floor.get_node_or_null("Floor").get_aabb()
+	var floor_instance := floor.get_node_or_null("Floor") as MeshInstance3D
+	if floor_instance == null:
+		result.transform = floor.global_transform
+		result.aabb = AABB()
+		return result
+	# The capture has to fit the floor where it actually is: the pooled body
+	# lives under the moving scroll origin and a turn body carries its heading,
+	# so the local transform alone would place the light camera somewhere else.
+	# The transform includes the mirror scale the track applies to right turns.
+	result.transform = floor_instance.global_transform
+	result.aabb = floor_instance.get_aabb()
 	return result
 
-## Connects secondary world shadowmap to the road's additional pass
-static func connect_shadow_cache(body: StaticBody3D, texture: Texture2D, projection: Projection) -> void:
-	#var body := track._body_for_slot(index)
-	var floor_instance := body.get_node_or_null("Floor") as MeshInstance3D
-	if floor_instance.material_override.next_pass is ShaderMaterial:
-		var floor_material = floor_instance.material_override.duplicate() as Material
-		var shadow_material := floor_material.next_pass.duplicate() as ShaderMaterial
-		shadow_material.set_shader_parameter("sun_depth", texture)
-		shadow_material.set_shader_parameter("sun_view_proj", projection)
-		floor_material.next_pass = shadow_material
-		floor_instance.material_override = floor_material
-	else:
-		push_error("Cannot access the floor mesh. Maybe the biome manager is not initialized yet.")
 
 func _rebuild_decoration(
 	body: Node3D, segment: TrackSegment, provider: BiomeProvider, element_index: int

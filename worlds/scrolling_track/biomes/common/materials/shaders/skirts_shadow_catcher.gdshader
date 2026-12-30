@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_mul, depth_draw_never, shadows_disabled, fog_disabled, specular_disabled;
 
 // World position -> clip position of the sun camera that rendered [member
 // sun_depth]. BiomeDirector.get_sun_view_proj() supplies it.
@@ -49,8 +49,10 @@ void fragment() {
 		shadow = blockers * 0.25;
 	}
 
-	ALBEDO = shadow_color.rgb;
-	ALPHA = shadow * shadow_strength;
+	//ALBEDO = shadow_color.rgb;
+	//ALPHA = shadow * shadow_strength;
 	//ALPHA = 1.0;
+	// Possibly incorrect mul behavior. Adjusted the unshaded color to 1000x.
+	ALBEDO = mix(vec3(1000.0), vec3(1.3), shadow);
 	//ALBEDO = vec3(texture(sun_depth, sun_uv).r);
 }

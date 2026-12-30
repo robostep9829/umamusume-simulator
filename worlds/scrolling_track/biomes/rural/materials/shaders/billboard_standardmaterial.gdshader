@@ -9,7 +9,7 @@ uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_en
 uniform float distance_fade_min : hint_range(0.0, 4096.0, 0.01);
 uniform float distance_fade_max : hint_range(0.0, 4096.0, 0.01);
 uniform float alpha_scissor_threshold : hint_range(0.0, 1.0, 0.001);
-uniform float normal_mix : hint_range(0.0, 1.0, 0.001);
+//uniform float normal_mix : hint_range(0.0, 1.0, 0.001);
 
 uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
 
@@ -67,7 +67,7 @@ void fragment() {
 
 	// Normal Map: Enabled
 	NORMAL_MAP = texture(texture_normal, base_uv).rgb;
-// 	NORMAL_MAP_DEPTH = normal_scale;
+ 	NORMAL_MAP_DEPTH = 0.32;
 	ALPHA *= albedo.a * albedo_tex.a;
 	ALPHA_SCISSOR_THRESHOLD = alpha_scissor_threshold;
 

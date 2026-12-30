@@ -304,6 +304,15 @@ func lap_length() -> float:
 	return _lap_length
 
 
+## Position of `body` in the recycled pool, or -1 when it is not one of the
+## pool's bodies. A capture viewport is a per-body resource and there are only
+## [member pool_size] bodies alive at a time, so this - not the element index -
+## is the stable identity to index them with: on an endless track the element
+## index keeps growing past the pool size as the window advances.
+func pool_slot_of(body: Node) -> int:
+	return _pool.find(body)
+
+
 ## Arc length of the element at `element_index`, in metres. A turn is measured
 ## along the arc it sweeps, so elements are not all the same length even though the
 ## index grid counts every slot as `straight_segment.length`.

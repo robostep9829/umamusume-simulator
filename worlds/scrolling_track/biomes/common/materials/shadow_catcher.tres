@@ -1,9 +1,9 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b4pyqm3dd2pds"]
 
-[ext_resource type="Shader" uid="uid://b2k6gj8umctae" path="res://worlds/scrolling_track/biomes/rural/materials/shaders/skirts_shadow_catcher.gdshader" id="1_i0lpr"]
+[ext_resource type="Shader" uid="uid://b2k6gj8umctae" path="res://worlds/scrolling_track/biomes/common/materials/shaders/skirts_shadow_catcher.gdshader" id="1_i0lpr"]
 
 [resource]
-render_priority = 0
+render_priority = -1
 shader = ExtResource("1_i0lpr")
 shader_parameter/sun_view_proj = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 shader_parameter/shadow_color = Color(0.04, 0.08, 0.04, 1)
