@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode unshaded, blend_mul, depth_draw_never, shadows_disabled, fog_disabled, specular_disabled;
 
 // World position -> clip position of the sun camera that rendered [member
-// sun_depth]. BiomeDirector.get_sun_view_proj() supplies it.
+// sun_depth]. SunDepthCapture.get_sun_view_proj() supplies it.
 uniform mat4 sun_view_proj;
 // The sun camera's capture. The red channel is the raw depth buffer value:
 // reverse-Z, so 1 is the near plane and 0 is the far plane. Black is the safe

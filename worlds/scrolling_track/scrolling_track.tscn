@@ -45,13 +45,13 @@ straight_max = 3
 
 [node name="Player" parent="." unique_id=2027806480 instance=ExtResource("3_play")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35502017, 0)
+auto_run_delay = 2.0
 player_data = ExtResource("4_pdat")
 
 [node name="SunDepthCapture" type="Node3D" parent="." unique_id=807133747 node_paths=PackedStringArray("sun_light", "biome_director")]
 physics_interpolation_mode = 2
 script = ExtResource("15_3k6xb")
 tile_size = 512
-debug_thickness = 1.0
 sun_light = NodePath("../DirectionalLight3D")
 biome_director = NodePath("../BiomeDirector")
 metadata/_custom_type_script = "uid://bb2fryp4c4pbm"

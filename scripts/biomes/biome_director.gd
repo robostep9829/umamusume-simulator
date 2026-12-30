@@ -32,17 +32,9 @@ extends Node3D
 signal biome_changed(provider: BiomeProvider)
 
 ## Emitted when a pooled segment enters or leaves the track's forward
-## visibility corridor. `revision` is the content revision of the body's record;
-## a late event can be discarded by comparing it with the current record.
+## visibility corridor.
 signal chunk_visibility_changed(
-		element_index: int, body: StaticBody3D, revision: int, visible: bool
-)
-
-## Emitted after the body's road/floor/scenery has been rebuilt. The cached
-## texture still has the previous content; it must be recaptured, not just
-## rebound.
-signal chunk_shadow_dirty(
-		element_index: int, body: StaticBody3D, revision: int
+		element_index: int, body: StaticBody3D, visible: bool
 )
 
 ## Environment fields the director cross-fades. Fields an [Environment] does not
@@ -256,7 +248,7 @@ func _update_chunk_visibility() -> void:
 			continue
 		_visible_chunks[id] = is_chunk_visible
 		chunk_visibility_changed.emit(
-				record["index"], body, 0, is_chunk_visible
+				record["index"], body, is_chunk_visible
 		)
 
 
@@ -593,30 +585,6 @@ func _skin_floor(body: Node3D, provider: BiomeProvider) -> void:
 	if sun_depth_capture != null:
 		base.next_pass = sun_depth_capture.shadow_pass_for(body as StaticBody3D)
 	floor_instance.material_override = base
-
-## Conservative upper bound for scenery height above a track segment's floor.
-## Used to give the shadow frustum vertical room without traversing the props.
-const SHADOW_CASTER_HEIGHT := 20.0
-class TransformAndAABB:
-	var transform: Transform3D
-	var aabb: AABB
-
-static func get_chunk_transform_and_aabb(floor: StaticBody3D) -> TransformAndAABB:
-	#var floor := track._body_for_slot(index)
-	var result = TransformAndAABB.new()
-	var floor_instance := floor.get_node_or_null("Floor") as MeshInstance3D
-	if floor_instance == null:
-		result.transform = floor.global_transform
-		result.aabb = AABB()
-		return result
-	# The capture has to fit the floor where it actually is: the pooled body
-	# lives under the moving scroll origin and a turn body carries its heading,
-	# so the local transform alone would place the light camera somewhere else.
-	# The transform includes the mirror scale the track applies to right turns.
-	result.transform = floor_instance.global_transform
-	result.aabb = floor_instance.get_aabb()
-	return result
-
 
 func _rebuild_decoration(
 	body: Node3D, segment: TrackSegment, provider: BiomeProvider, element_index: int
