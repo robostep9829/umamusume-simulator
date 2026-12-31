@@ -45,6 +45,7 @@ straight_max = 3
 
 [node name="Player" parent="." unique_id=2027806480 instance=ExtResource("3_play")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35502017, 0)
+auto_run_delay = 2.0
 player_data = ExtResource("4_pdat")
 
 [node name="SunDepthCapture" type="Node3D" parent="." unique_id=807133747 node_paths=PackedStringArray("sun_light", "biome_director")]
@@ -119,7 +120,7 @@ script = ExtResource("16_sundp")
 sun_depth_capture = NodePath("../../SunDepthCapture")
 texture_1_index = 3
 texture_2_index = 5
-texture_3_index = 6
+texture_3_index = 39
 
 [node name="TextureRect1" type="TextureRect" parent="Control/VBoxContainer" unique_id=1151741046]
 custom_minimum_size = Vector2(0, 80)

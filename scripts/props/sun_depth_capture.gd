@@ -62,7 +62,7 @@ func _ready() -> void:
 	
 	for _slot in biome_director.track.pool_size:
 		var viewport: SubViewport = SubViewport.new()
-		viewport.size = Vector2i(4*tile_size, tile_size)
+		viewport.size = Vector2i(3*tile_size, tile_size)
 		viewport.use_hdr_2d = true
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		viewports.append(viewport)
