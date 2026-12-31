@@ -25,6 +25,7 @@ adreno_scaler="*res://scripts/autoload/graphics.gd"
 
 [display]
 
+window/frame_pacing/android/swappy_mode=0
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
