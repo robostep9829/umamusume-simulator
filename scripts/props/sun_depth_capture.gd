@@ -2,20 +2,20 @@ class_name SunDepthCapture
 extends Node3D
 
 ## Owns one [SubViewport] per track pool slot, each with a sun-aligned
-## orthographic camera that captures the scene's depth. The camera looks along the
-## sunlight direction, so its image plane is the light plane used by shadow
-## comparison.
+## orthographic camera that captures the scene's depth moments. The camera looks
+## along the sunlight direction, so its image plane is the light plane used by
+## shadow comparison.
 ##
-## Each capture renders a fullscreen quad inside its own [SubViewport] that copies
-## the depth buffer to colour for the floor's shadow pass.
+## Each capture renders a fullscreen quad inside its own [SubViewport] that turns
+## the depth buffer into variance shadow map moments for the floor's shadow pass.
 ##
 ## Viewports are keyed by the floor body's position in the track's pool, not by
 ## its element index: the endless track's element index grows without bound while
 ## there are only [member TrackManager.pool_size] bodies (and viewports) alive.
 
-## Emitted after `slot` has rendered a capture, so its texture holds depth rather
-## than an uninitialised render target. Debug UI listens to this to stop showing
-## a blank slot as white.
+## Emitted after `slot` has rendered a capture, so its texture holds depth
+## moments rather than an uninitialised render target. Debug UI listens to this
+## to stop showing a blank slot as white.
 signal chunk_captured(slot: int)
 
 const CAPTURE_SHADER: Shader = preload(
@@ -45,7 +45,7 @@ var cameras: Array[Camera3D] = []
 ## Pool slots whose viewport has rendered at least once. A [SubViewport] with
 ## [constant SubViewport.UPDATE_DISABLED] never allocates valid contents, and a
 ## never-rendered render target reads white, so consumers need to know whether a
-## texture is real depth or an empty target.
+## texture holds real moments or is an empty target.
 var _captured: Dictionary = {}
 var _shadow_passes: Array[ShaderMaterial] = []
 
@@ -115,7 +115,7 @@ func _on_chunk_visibility_changed(element_index: int, body: StaticBody3D, visibl
 		SHADOW_CASTER_HEIGHT,
 	)
 	current_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-	# From here on the texture is a real depth map; before the first render it is
+	# From here on the texture holds valid moments; before the first render it is
 	# an empty target and reads white in a TextureRect.
 	_captured[slot] = true
 	chunk_captured.emit(slot)
@@ -124,7 +124,7 @@ func _on_chunk_visibility_changed(element_index: int, body: StaticBody3D, visibl
 	var sun_view_proj := get_sun_view_proj(current_camera)
 	await RenderingServer.frame_post_draw
 	if shadow_material != null:
-		shadow_material.set_shader_parameter(&"sun_depth", current_viewport.get_texture())
+		shadow_material.set_shader_parameter(&"sun_moments", current_viewport.get_texture())
 		shadow_material.set_shader_parameter(&"sun_view_proj", sun_view_proj)
 
 static func footprint_of(segment: TrackSegment) -> int:

@@ -96,6 +96,7 @@ visible = false
 mesh = ExtResource("12_7xr46")
 
 [node name="Control" type="Control" parent="." unique_id=235773759]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -118,8 +119,6 @@ grow_horizontal = 0
 grow_vertical = 2
 script = ExtResource("16_sundp")
 sun_depth_capture = NodePath("../../SunDepthCapture")
-texture_1_index = 3
-texture_2_index = 5
 texture_3_index = 39
 
 [node name="TextureRect1" type="TextureRect" parent="Control/VBoxContainer" unique_id=1151741046]
