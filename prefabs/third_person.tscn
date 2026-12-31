@@ -971,8 +971,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
 spring_length = 1.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=160364595]
-far = 250.0
 fov = 50.2
+far = 250.0
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1500092216]
 tree_root = SubResource("AnimationNodeStateMachine_apkb4")
@@ -980,6 +980,7 @@ advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/sprint_spd/sprint_speed_mul/scale = 1.0
 parameters/sprint_spd/BlendSpace1D/blend_position = 0.0
+parameters/sprint_spd/BlendSpace1D/observer = null
 parameters/sprint_spd/stride_blend/blend_amount = 0.0
 parameters/sprint_spd/stride_speed_mul/scale = 1.0
 parameters/walk_spd/walk_speed/scale = 1.0
@@ -1050,6 +1051,7 @@ script = ExtResource("6_6x820")
 "口右" = 0.0
 "口横広げ" = 0.0
 "口横狭い" = 0.0
+BrowsGentle = null
 metadata/_custom_type_script = "uid://clk0uh7sonsh2"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=211719920]

@@ -819,6 +819,7 @@ script = ExtResource("3_tlfad")
 "口右" = 0.0
 "口横広げ" = 0.0
 "口横狭い" = 0.0
+BrowsGentle = null
 metadata/_custom_type_script = "uid://clk0uh7sonsh2"
 
 [node name="Node3D2" type="Node3D" parent="." unique_id=293351000]
@@ -889,4 +890,5 @@ script = ExtResource("3_tlfad")
 "口右" = 0.0
 "口横広げ" = 0.0
 "口横狭い" = 0.0
+BrowsGentle = null
 metadata/_custom_type_script = "uid://clk0uh7sonsh2"

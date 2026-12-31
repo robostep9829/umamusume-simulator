@@ -30,6 +30,6 @@ mesh = SubResource("BoxMesh_waqk3")
 surface_material_override/0 = SubResource("StandardMaterial3D_85khc")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=357136938]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6667447, 0.5480957, 1.5764427)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6667447, 0.42454594, 1.5764427)
 mesh = SubResource("CylinderMesh_waqk3")
 surface_material_override/0 = SubResource("StandardMaterial3D_rahhg")

@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Umamusume Simulator", "Umamusume Simulator.csproj", "{C2F6ACFE-C693-4567-B380-A91782476942}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Umamusume Simulator", "Umamusume Simulator.csproj", "{C3C30ED5-BBF3-4715-9573-504ADA70D5A5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -9,11 +9,11 @@ Global
 	ExportRelease|Any CPU = ExportRelease|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{C2F6ACFE-C693-4567-B380-A91782476942}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C2F6ACFE-C693-4567-B380-A91782476942}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C2F6ACFE-C693-4567-B380-A91782476942}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
-		{C2F6ACFE-C693-4567-B380-A91782476942}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
-		{C2F6ACFE-C693-4567-B380-A91782476942}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
-		{C2F6ACFE-C693-4567-B380-A91782476942}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+		{C3C30ED5-BBF3-4715-9573-504ADA70D5A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3C30ED5-BBF3-4715-9573-504ADA70D5A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3C30ED5-BBF3-4715-9573-504ADA70D5A5}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{C3C30ED5-BBF3-4715-9573-504ADA70D5A5}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{C3C30ED5-BBF3-4715-9573-504ADA70D5A5}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{C3C30ED5-BBF3-4715-9573-504ADA70D5A5}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
 	EndGlobalSection
 EndGlobal

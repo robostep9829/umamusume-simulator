@@ -7,7 +7,7 @@ uniform mat4 sun_view_proj;
 // The sun camera's capture. The red channel is the raw depth buffer value:
 // reverse-Z, so 1 is the near plane and 0 is the far plane. Black is the safe
 // default: an unwired material reads the far plane and casts no shadow.
-uniform sampler2D sun_depth : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D sun_depth : filter_nearest, repeat_disable, hint_default_black;
 // Tinted overlay instead of a flat black one, so the grass texture below keeps
 // its colour in the shade.
 uniform vec4 shadow_color : source_color = vec4(0.04, 0.08, 0.04, 1.0);
